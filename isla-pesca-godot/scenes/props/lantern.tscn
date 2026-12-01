@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_slot"]
+[ext_resource type="PackedScene" path="res://models/farol.glb" id="9_glb"]
+
+[sub_resource type="StandardMaterial3D" id="mat_cedar"]
+albedo_color = Color(0.62, 0.3, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_plum"]
+albedo_color = Color(0.36, 0.2, 0.3, 1)
+roughness = 0.6
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_glow"]
+albedo_color = Color(1, 0.86, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.4, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="CylinderMesh" id="mesh_post"]
+material = SubResource("mat_cedar")
+top_radius = 0.1
+bottom_radius = 0.12
+height = 2.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_beam"]
+material = SubResource("mat_cedar")
+size = Vector3(0.8, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_brace"]
+material = SubResource("mat_cedar")
+size = Vector3(0.5, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_lamp"]
+material = SubResource("mat_glow")
+size = Vector3(0.24, 0.3, 0.24)
+
+[sub_resource type="BoxMesh" id="mesh_cap"]
+material = SubResource("mat_plum")
+size = Vector3(0.32, 0.07, 0.32)
+
+[sub_resource type="CylinderShape3D" id="shape_post"]
+radius = 0.15
+height = 2.3
+
+[node name="Lantern" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.15, 0)
+shape = SubResource("shape_post")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("1_slot")
+model = ExtResource("9_glb")
+model_scale = 2.3
+model_offset = Vector3(0.46, 1.15, 0)
+model_rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Post" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.15, 0)
+mesh = SubResource("mesh_post")
+
+[node name="Beam" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.32, 2.2, 0)
+mesh = SubResource("mesh_beam")
+
+[node name="Brace" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.18, 1.98, 0)
+rotation = Vector3(0, 0, 0.75)
+mesh = SubResource("mesh_brace")
+
+[node name="Cap" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.6, 1.98, 0)
+mesh = SubResource("mesh_cap")
+
+[node name="Lamp" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.6, 1.8, 0)
+mesh = SubResource("mesh_lamp")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0.69, 1.5, 0)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 0.6
+omni_range = 3.0

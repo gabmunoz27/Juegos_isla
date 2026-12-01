@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_pj5l4"]
+[ext_resource type="PackedScene" path="res://models/pueblo/mesita_sombrilla.glb" id="2_gqbfs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cdusa"]
+size = Vector3(0.81169873, 2.3, 0.8026083)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_op247"]
+albedo_color = Color(0.95, 0.55, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lqohd"]
+material = SubResource("StandardMaterial3D_op247")
+size = Vector3(1.803775, 2.3, 1.783574)
+
+[node name="MesitaSombrilla" type="StaticBody3D" unique_id=1680544755]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=781278792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003335005, 1.15, 0.0023287593)
+shape = SubResource("BoxShape3D_cdusa")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1282412025]
+script = ExtResource("1_pj5l4")
+model = ExtResource("2_gqbfs")
+model_scale = 2.3
+model_offset = Vector3(0, 1.15, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=1686832124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003335005, 1.15, 0.0023287593)
+mesh = SubResource("BoxMesh_lqohd")

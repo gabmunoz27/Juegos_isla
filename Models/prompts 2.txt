@@ -1,0 +1,9 @@
+Use the attached Ligurian coastal village as a style reference. Generate one isolated game asset for Meshy image to 3D, whole object centered with margin on a square white background, view from slightly above in three-quarter near orthographic projection. Clean matte low-poly flat-shaded geometry, charming chunky proportions, quiet warm colors matching the village. No ground, unrelated props, text or people. 
+mesita-con-sombrilla
+The small wooden cafe table with orange sun umbrella seen at right of the village marketplace. One coherent piece, petite square terracotta-brown timber tabletop with clearly visible surface and four stout legs, a single central pole passing through it supports an open octagonal melon-orange parasol. Show clear space between canopy and tabletop. No chairs or bench.
+arbusto-redondo
+One low rounded Mediterranean shrub for the plaza, muted olive-green broad irregular faceted crown made of five merging leafy lobes around a tiny central woody base. Broad clumped facets only, no individual tiny leaves. No planter, no stones, no flowers.
+arbusto-florido
+One low spreading flowering bougainvillea bush. Clear asymmetric horizontal silhouette, angular dusty-green leaf clusters and a handful of chunky magenta-pink papery bract clusters like the flowers on village facades. Short branches meet at a single visible root base. No planter, no ground or fence.
+macetero-terracota
+One empty wide-bellied terracotta flowerpot typical of the village doorstep. Simple squat tapered ochre-red earthenware body with broad angular low-poly facets, thick outward rolled rim. Slightly elevated view clearly shows the empty deep dark terra-cotta interior, rim thickness and opening. Flat base. No plant, soil or saucer.

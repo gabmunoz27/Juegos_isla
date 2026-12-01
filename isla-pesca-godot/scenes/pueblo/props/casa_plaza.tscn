@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_rkn5a"]
+[ext_resource type="PackedScene" path="res://models/pueblo/casa_plaza.glb" id="2_87set"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf2w3"]
+size = Vector3(6.21, 5.8473635, 4.812738)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_34i7w"]
+albedo_color = Color(0.95, 0.72, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3yutj"]
+material = SubResource("StandardMaterial3D_34i7w")
+size = Vector3(6.9, 5.8473635, 5.3474865)
+
+[node name="CasaPlaza" type="StaticBody3D" unique_id=1584574192]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1989527084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9236817, -0.007941869)
+shape = SubResource("BoxShape3D_wf2w3")
+
+[node name="Visual" type="Node3D" parent="." unique_id=351040686]
+script = ExtResource("1_rkn5a")
+model = ExtResource("2_87set")
+model_scale = 6.9
+model_offset = Vector3(0, 2.9278839, 0)
+soften_size = 256
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=130215320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9236817, -0.007941869)
+mesh = SubResource("BoxMesh_3yutj")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_j28dh"]
+[ext_resource type="PackedScene" path="res://models/pueblo/cipres.glb" id="2_fxys5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_82dog"]
+radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uauv7"]
+albedo_color = Color(0.27, 0.48, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_anj8d"]
+material = SubResource("StandardMaterial3D_uauv7")
+size = Vector3(1.92768, 6, 1.9869479)
+
+[node name="Cipres" type="StaticBody3D" unique_id=296585762]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=161010136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_82dog")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1484991113]
+script = ExtResource("1_j28dh")
+model = ExtResource("2_fxys5")
+model_scale = 6.0
+model_offset = Vector3(0, 3, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=113972632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0021179616, 3, -0.009852022)
+mesh = SubResource("BoxMesh_anj8d")

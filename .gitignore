@@ -1,0 +1,11 @@
+.DS_Store
+.godot/
+.env
+.env.*
+*.pem
+*.p12
+*.key
+export_credentials.cfg
+*.zip
+/escena-web/
+/new-game-project/

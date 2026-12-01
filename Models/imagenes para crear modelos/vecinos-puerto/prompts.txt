@@ -1,0 +1,13 @@
+Use image 1 (existing fisherman PNG) as the exact art direction reference for one new character in the same Ligurian fishing village game. Match the simple faceted matte 3D low-poly geometry, chunky proportions, large head and tiny dark eyes, flat geometric hair and warm limited palette. Single subject full body, clear margins, white background, gentle neutral lighting, no text or base. Reference for Meshy single-image reconstruction. 
+01-abuelo
+Front-facing relaxed symmetrical A-pose, empty hands away from torso, feet apart, full silhouette. Friendly elderly bald man, fully bald scalp clearly visible, prominent soft white eyebrows, short neat white mustache, kind expression, old sea-green cardigan over ivory shirt, rust trousers and brown loafers. Bare head.
+02-frutera
+Front-facing relaxed symmetrical A-pose, empty hands away from torso, feet apart, full silhouette. Middle aged woman fruit vendor, chestnut hair in a compact bun with a coral kerchief, cream blouse and olive green skirt under a terracotta market apron with one simple embroidered lemon motif and deep front pocket. Friendly smile, practical shoes. No stall or basket.
+03-nino-rubio
+Front-facing relaxed symmetrical A-pose, empty hands away from torso, feet apart, full silhouette. Little blond boy with a tousled golden side-swept hair tuft, short child proportions, curious smile, blue-and-cream striped tee, coral shorts and navy canvas shoes.
+04-pescador
+Front-facing relaxed symmetrical A-pose, empty hands away from torso, feet apart, full silhouette. Black adult fisherman with deep warm brown skin, close-cropped tight black curls in a simple faceted silhouette and neat short beard. Cobalt blue fisherman's overalls with broad straps, ochre short-sleeved shirt, dark plum rubber boots. Calm friendly eyes. No rod or tools.
+05-perro-amarillo
+One friendly golden-yellow village dog, small-medium adult mixed breed, floppy triangular ears, sandy ochre coat, dark nose, expressive dark eyes, curled raised tail, simple teal collar. Standing naturally on all four paws in a side three-quarter view, four legs visibly distinct.
+06-gaviota
+One charming adult seaside gull with ivory body, slate gray wings with charcoal tips, yellow beak and sturdy yellow webbed feet. Standing naturally with folded wings, side three-quarter pose, visible eye, both feet and complete tail. Simple readable faceted geometry.

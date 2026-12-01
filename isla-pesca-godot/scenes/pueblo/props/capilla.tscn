@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_scjev"]
+[ext_resource type="PackedScene" path="res://models/pueblo/capilla.glb" id="2_t0lxe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gf1d"]
+size = Vector3(4.8977995, 8.8, 3.8520956)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7tei"]
+albedo_color = Color(0.97, 0.85, 0.6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sfaro"]
+material = SubResource("StandardMaterial3D_u7tei")
+size = Vector3(5.762117, 8.8, 4.531877)
+
+[node name="Capilla" type="StaticBody3D" unique_id=1661681197]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=171867694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004083133, 4.4, -0.014748741)
+shape = SubResource("BoxShape3D_1gf1d")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1049337837]
+script = ExtResource("1_scjev")
+model = ExtResource("2_t0lxe")
+model_scale = 8.8
+model_offset = Vector3(0, 4.4, 0)
+soften_size = 256
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=1301739461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004083133, 4.4, -0.014748741)
+mesh = SubResource("BoxMesh_sfaro")

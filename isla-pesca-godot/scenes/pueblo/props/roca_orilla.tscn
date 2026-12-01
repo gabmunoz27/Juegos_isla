@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_khcui"]
+[ext_resource type="PackedScene" path="res://models/pueblo/roca_orilla.glb" id="2_3yka4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t63qa"]
+size = Vector3(2.08, 1.6717739, 1.820262)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qutv"]
+albedo_color = Color(0.75, 0.45, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ebgl2"]
+material = SubResource("StandardMaterial3D_3qutv")
+size = Vector3(2.6, 1.6717739, 2.2753274)
+
+[node name="RocaOrilla" type="StaticBody3D" unique_id=1182568312]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1881146220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83588696, 0.010621011)
+shape = SubResource("BoxShape3D_t63qa")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1359627470]
+script = ExtResource("1_khcui")
+model = ExtResource("2_3yka4")
+model_scale = 2.6
+model_offset = Vector3(0, 0.83446217, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=1394648726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83588696, 0.010621011)
+mesh = SubResource("BoxMesh_ebgl2")

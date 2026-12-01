@@ -1,0 +1,329 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="3_slot"]
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="4_water"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/pier_segment.tscn" id="6_pier"]
+[ext_resource type="PackedScene" path="res://scenes/props/kiosk.tscn" id="7_kiosk"]
+[ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="8_lantern"]
+[ext_resource type="PackedScene" path="res://scenes/props/rowboat.tscn" id="9_rowboat"]
+[ext_resource type="PackedScene" path="res://scenes/props/workboat.tscn" id="10_workboat"]
+[ext_resource type="PackedScene" path="res://scenes/props/flamingo.tscn" id="11_flamingo"]
+[ext_resource type="PackedScene" path="res://scenes/props/palm.tscn" id="12_palm"]
+[ext_resource type="PackedScene" path="res://scenes/props/palm_tall.tscn" id="13_palm_tall"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.08, 0.36, 0.42, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.68, 0.84, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.25
+glow_bloom = 0.0
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 0.95
+adjustment_saturation = 1.1
+
+[sub_resource type="ShaderMaterial" id="mat_water"]
+render_priority = 0
+shader = ExtResource("4_water")
+
+[sub_resource type="PlaneMesh" id="mesh_water"]
+material = SubResource("mat_water")
+size = Vector2(160, 160)
+subdivide_width = 40
+subdivide_depth = 40
+
+[sub_resource type="StandardMaterial3D" id="mat_shallow"]
+albedo_color = Color(0.16, 0.52, 0.54, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="mesh_shallow"]
+material = SubResource("mat_shallow")
+top_radius = 8.8
+bottom_radius = 8.8
+height = 0.04
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_foam"]
+shading_mode = 0
+albedo_color = Color(0.98, 0.95, 0.9, 1)
+
+[sub_resource type="CylinderMesh" id="mesh_foam"]
+material = SubResource("mat_foam")
+top_radius = 7.45
+bottom_radius = 7.45
+height = 0.04
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_sand"]
+albedo_color = Color(0.9, 0.6, 0.5, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_island"]
+material = SubResource("mat_sand")
+top_radius = 7.0
+bottom_radius = 7.6
+height = 2.0
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="shape_island"]
+radius = 7.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.7, 0.67, 0.72, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_flagstone"]
+material = SubResource("mat_stone")
+size = Vector3(0.7, 0.06, 0.5)
+
+[sub_resource type="SphereMesh" id="mesh_rock"]
+material = SubResource("mat_stone")
+radius = 0.5
+height = 0.8
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="mat_bush"]
+albedo_color = Color(0.3, 0.58, 0.38, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="mesh_bush"]
+material = SubResource("mat_bush")
+radius = 0.6
+height = 0.9
+radial_segments = 7
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="mat_crate"]
+albedo_color = Color(0.6, 0.36, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_crate"]
+material = SubResource("mat_crate")
+size = Vector3(0.6, 0.5, 0.6)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.6, -1.15, 0)
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_opacity = 0.7
+shadow_blur = 2.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 45.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+projection = 1
+size = 22.0
+far = 200.0
+current = true
+
+[node name="Water" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("mesh_water")
+
+[node name="Shallows" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_shallow")
+
+[node name="Foam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_foam")
+
+[node name="Island" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Island"]
+position = Vector3(0, -0.5, 0)
+shape = SubResource("shape_island")
+
+[node name="Visual" type="Node3D" parent="Island"]
+script = ExtResource("3_slot")
+
+[node name="Sand" type="MeshInstance3D" parent="Island/Visual"]
+position = Vector3(0, -0.5, 0)
+mesh = SubResource("mesh_island")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Flagstone1" type="MeshInstance3D" parent="Decor"]
+position = Vector3(2.6, 0.52, 0.3)
+rotation = Vector3(0, 0.3, 0)
+mesh = SubResource("mesh_flagstone")
+
+[node name="Flagstone2" type="MeshInstance3D" parent="Decor"]
+position = Vector3(1.5, 0.52, -0.5)
+rotation = Vector3(0, 0.8, 0)
+mesh = SubResource("mesh_flagstone")
+
+[node name="Flagstone3" type="MeshInstance3D" parent="Decor"]
+position = Vector3(0.3, 0.52, -1.3)
+rotation = Vector3(0, 0.6, 0)
+mesh = SubResource("mesh_flagstone")
+
+[node name="Flagstone4" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-0.8, 0.52, -2.1)
+rotation = Vector3(0, 0.9, 0)
+mesh = SubResource("mesh_flagstone")
+
+[node name="Flagstone5" type="MeshInstance3D" parent="Decor"]
+position = Vector3(4, 0.52, 0.1)
+rotation = Vector3(0, -0.2, 0)
+mesh = SubResource("mesh_flagstone")
+
+[node name="Flagstone6" type="MeshInstance3D" parent="Decor"]
+position = Vector3(5.3, 0.52, -0.2)
+rotation = Vector3(0, 0.15, 0)
+mesh = SubResource("mesh_flagstone")
+
+[node name="Rock1" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-6.3, 0.4, 2.6)
+scale = Vector3(1.2, 0.8, 1)
+mesh = SubResource("mesh_rock")
+
+[node name="Rock2" type="MeshInstance3D" parent="Decor"]
+position = Vector3(4.2, 0.35, -5.4)
+scale = Vector3(0.8, 0.6, 0.9)
+mesh = SubResource("mesh_rock")
+
+[node name="Rock3" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-2.5, 0.35, 6.4)
+scale = Vector3(0.7, 0.5, 0.7)
+mesh = SubResource("mesh_rock")
+
+[node name="Bush1" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-6, 0.65, -1.8)
+mesh = SubResource("mesh_bush")
+
+[node name="Bush2" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-1.6, 0.65, -5.9)
+scale = Vector3(0.8, 0.8, 0.8)
+mesh = SubResource("mesh_bush")
+
+[node name="Bush3" type="MeshInstance3D" parent="Decor"]
+position = Vector3(1.8, 0.6, 5.9)
+scale = Vector3(0.7, 0.7, 0.7)
+mesh = SubResource("mesh_bush")
+
+[node name="Crate1" type="MeshInstance3D" parent="Decor"]
+position = Vector3(-1.3, 0.75, -4.6)
+rotation = Vector3(0, 0.4, 0)
+mesh = SubResource("mesh_crate")
+
+[node name="Crate2" type="MeshInstance3D" parent="Decor"]
+position = Vector3(15.6, 0.75, -1.9)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("mesh_crate")
+
+[node name="Kiosk" parent="." instance=ExtResource("7_kiosk")]
+position = Vector3(-3.6, 0.5, -3.6)
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="Pier" type="Node3D" parent="."]
+
+[node name="Segment1" parent="Pier" instance=ExtResource("6_pier")]
+position = Vector3(7, 0, 0)
+
+[node name="Segment2" parent="Pier" instance=ExtResource("6_pier")]
+position = Vector3(9.4, 0, 0)
+
+[node name="Segment3" parent="Pier" instance=ExtResource("6_pier")]
+position = Vector3(11.8, 0, 0)
+
+[node name="Segment4" parent="Pier" instance=ExtResource("6_pier")]
+position = Vector3(14.2, 0, 0)
+
+[node name="HeadLeft" parent="Pier" instance=ExtResource("6_pier")]
+position = Vector3(16.25, 0, -1.2)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="HeadRight" parent="Pier" instance=ExtResource("6_pier")]
+position = Vector3(16.25, 0, 1.2)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="LanternMid" parent="Pier" instance=ExtResource("8_lantern")]
+position = Vector3(10.6, 0.5, 0.85)
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="LanternHead" parent="Pier" instance=ExtResource("8_lantern")]
+position = Vector3(17.2, 0.5, -2.2)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="LanternShore" parent="." instance=ExtResource("8_lantern")]
+position = Vector3(-5.4, 0.5, -1.2)
+rotation = Vector3(0, 2.4, 0)
+
+[node name="Palm1" parent="." instance=ExtResource("12_palm")]
+position = Vector3(-5.2, 0.5, 2.4)
+rotation = Vector3(0, 2.6, 0)
+
+[node name="Palm2" parent="." instance=ExtResource("13_palm_tall")]
+position = Vector3(2.8, 0.5, -5.4)
+rotation = Vector3(0, 0.9, 0)
+
+[node name="Palm3" parent="." instance=ExtResource("12_palm")]
+position = Vector3(-0.4, 0.5, 5.4)
+rotation = Vector3(0, -1.8, 0)
+
+[node name="Palm4" parent="." instance=ExtResource("13_palm_tall")]
+position = Vector3(-6.2, 0.5, -0.4)
+rotation = Vector3(0, 1.3, 0)
+
+[node name="Workboat" parent="." instance=ExtResource("10_workboat")]
+position = Vector3(13, 0, -2.4)
+
+[node name="Rowboat1" parent="." instance=ExtResource("9_rowboat")]
+position = Vector3(11, 0, 4.4)
+rotation = Vector3(0, 0.6, 0)
+
+[node name="Rowboat2" parent="." instance=ExtResource("9_rowboat")]
+position = Vector3(4, 0, 10)
+rotation = Vector3(0, -0.4, 0)
+
+[node name="Rowboat3" parent="." instance=ExtResource("9_rowboat")]
+position = Vector3(-9.5, 0, 5.5)
+rotation = Vector3(0, 1.2, 0)
+
+[node name="Rowboat4" parent="." instance=ExtResource("9_rowboat")]
+position = Vector3(21, 0, -5)
+rotation = Vector3(0, 2.2, 0)
+
+[node name="Flamingo" parent="." instance=ExtResource("11_flamingo")]
+position = Vector3(-10.5, 0, 1.5)
+rotation = Vector3(0, 0.7, 0)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector3(2.5, 0.6, 2)
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="FishingSpot" type="Marker3D" parent="Markers"]
+position = Vector3(16.6, 0.5, 0)
+
+[node name="CastTarget" type="Marker3D" parent="Markers"]
+position = Vector3(20.2, 0, 0.6)
+
+[node name="SellSpot" type="Marker3D" parent="Markers"]
+position = Vector3(-2.3, 0.5, -2.3)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_mgsvc"]
+[ext_resource type="PackedScene" path="res://models/pueblo/penasco.glb" id="2_1g7yy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lf6eg"]
+size = Vector3(5.25, 6.5790057, 5.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4a6uj"]
+albedo_color = Color(0.7, 0.45, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q6ohs"]
+material = SubResource("StandardMaterial3D_4a6uj")
+size = Vector3(7, 6.5790057, 7)
+
+[node name="Penasco" type="StaticBody3D" unique_id=1214853069]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1090978997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2895029, 0)
+shape = SubResource("BoxShape3D_lf6eg")
+
+[node name="Visual" type="Node3D" parent="." unique_id=66927008]
+script = ExtResource("1_mgsvc")
+model = ExtResource("2_1g7yy")
+model_scale = 7.0
+model_offset = Vector3(0, 3.297, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=1920334060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2895029, 0)
+mesh = SubResource("BoxMesh_q6ohs")

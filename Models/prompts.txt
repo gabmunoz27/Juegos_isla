@@ -1,0 +1,22 @@
+Referencias de la isla · ImageGen
+Para recrear cada imagen, combina la instrucción común con la descripción de la pieza y usa la isla original como referencia.
+
+Use case: stylized-concept. Create one square image to feed to single-image 3D reconstruction. Image 1 is the island reference for proportions, forms and palette. Reimagine the specified single prop as a clean isolated 3D game asset. Match the island's charming chunky flat-shaded low-poly art direction, simple planar facets and restrained color blocking. Soft neutral studio lighting, diffuse matte materials, near-orthographic front three-quarter view slightly from above, entire prop centered and fully visible with generous even margins on a uniform pure white background. No dramatic shadows, floor plane, diorama, water, lettering, branding, border or other objects. 
+
+01-muelle
+One repeatable straight pier segment. Short rectangular deck, ten broad uneven terracotta-brown timber cross-planks with narrow seams, two long dark support beams underneath, four stout octagonal corner pilings with pale end grain, extending above and below the deck. Open ends for connecting modules; no ropes or rails.
+
+02-quiosco
+One little open-front beach fish-and-cocktails kiosk. A cedar plank counter, chunky timber uprights, back wall, a short sloping canopy striped dusky lavender and cream and one pale blank signboard framed in dark wood above. No bottles, chairs or goods. Show the customer-facing counter and one side.
+
+03-bote
+One small empty wooden rowboat. Peach-coral gunwale, dusty plum exterior with two wide strakes, warm ochre wood interior, two simple built-in bench planks, pointed bow and squared stern. Show the open interior and outer hull. No oars, flag, ropes or stand.
+
+04-farol
+One freestanding dock lantern post. A single thick reddish cedar upright, short horizontal beam, diagonal brace, one compact hanging lantern connected by a stout iron loop. Brass and dark plum frame around opaque warm butter-yellow panes. Show complete post from sawn base to top, no surrounding dock or plinth.
+
+05-flamenco
+One playful flamingo pool float matching the whimsical pink float just off the island. A raspberry-pink inflated torus with a clear central opening, two small sculpted side wings, an upright S-shaped flamingo neck, coral head, big simple eye and a downturned ochre beak with dark tip. Visibly low-poly faceted vinyl, no rider or accessories. Show the beak in profile and the opening from above.
+
+06-lancha
+One little stylized harbor workboat with a compact enclosed wheelhouse. Rounded deep plum hull with thick cream rub rail, terracotta red cabin roof, teal front and side windows, open wooden aft deck with a low stern railing. Chunky faceted geometry like the motorboat tied at the right of the reference. No registration lettering, ropes, passengers, wake or stand.

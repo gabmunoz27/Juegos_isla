@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_du5yy"]
+[ext_resource type="PackedScene" path="res://models/pueblo/macetero_planta.glb" id="2_goqv8"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s712f"]
+height = 0.9
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2jg11"]
+albedo_color = Color(0.8, 0.42, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aibk2"]
+material = SubResource("StandardMaterial3D_2jg11")
+size = Vector3(0.79182875, 0.94878304, 0.85738826)
+
+[node name="MaceteroPlanta" type="StaticBody3D" unique_id=1684373048]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=350385092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_s712f")
+
+[node name="Visual" type="Node3D" parent="." unique_id=227031010]
+script = ExtResource("1_du5yy")
+model = ExtResource("2_goqv8")
+model_scale = 0.95
+model_offset = Vector3(0, 0.475, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=473233061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011095837, 0.47439152, 0.0016510829)
+mesh = SubResource("BoxMesh_aibk2")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_emt67"]
+[ext_resource type="PackedScene" path="res://models/pueblo/casa_estrecha.glb" id="2_noei3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e7qpt"]
+size = Vector3(2.7764533, 7.2, 3.342941)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukw65"]
+albedo_color = Color(0.88, 0.5, 0.44, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdypj"]
+material = SubResource("StandardMaterial3D_ukw65")
+size = Vector3(3.084948, 7.2, 3.7143788)
+
+[node name="CasaEstrecha" type="StaticBody3D" unique_id=40484405]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1313293686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02078272, 3.6, -0.020304108)
+shape = SubResource("BoxShape3D_e7qpt")
+
+[node name="Visual" type="Node3D" parent="." unique_id=302163413]
+script = ExtResource("1_emt67")
+model = ExtResource("2_noei3")
+model_scale = 7.2
+model_offset = Vector3(0, 3.6, 0)
+soften_size = 256
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=972485576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02078272, 3.6, -0.020304108)
+mesh = SubResource("BoxMesh_sdypj")

@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_slot"]
+[ext_resource type="PackedScene" path="res://models/muelle.glb" id="9_glb"]
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.72, 0.38, 0.25, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_wood_dark"]
+albedo_color = Color(0.45, 0.22, 0.16, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_post"]
+albedo_color = Color(0.6, 0.31, 0.21, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="mesh_plank"]
+material = SubResource("mat_wood")
+size = Vector3(0.44, 0.12, 2)
+
+[sub_resource type="BoxMesh" id="mesh_beam"]
+material = SubResource("mat_wood_dark")
+size = Vector3(2.4, 0.18, 0.2)
+
+[sub_resource type="CylinderMesh" id="mesh_post"]
+material = SubResource("mat_post")
+top_radius = 0.14
+bottom_radius = 0.14
+height = 2.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="shape_deck"]
+size = Vector3(2.4, 0.3, 1.8)
+
+[node name="PierSegment" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_deck")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("1_slot")
+model = ExtResource("9_glb")
+model_scale = 3.0
+model_offset = Vector3(0, 0.27, 0)
+model_rotation_degrees = Vector3(0, 6, 0)
+
+[node name="Plank1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.44, 0)
+mesh = SubResource("mesh_plank")
+
+[node name="Plank2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.45, 0.02)
+mesh = SubResource("mesh_plank")
+
+[node name="Plank3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.02)
+mesh = SubResource("mesh_plank")
+
+[node name="Plank4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.435, 0.01)
+mesh = SubResource("mesh_plank")
+
+[node name="Plank5" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.445, 0)
+mesh = SubResource("mesh_plank")
+
+[node name="BeamLeft" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, -0.75)
+mesh = SubResource("mesh_beam")
+
+[node name="BeamRight" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.75)
+mesh = SubResource("mesh_beam")
+
+[node name="Post1" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, -0.5, -0.9)
+mesh = SubResource("mesh_post")
+
+[node name="Post2" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, -0.5, 0.9)
+mesh = SubResource("mesh_post")
+
+[node name="Post3" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, -0.5, -0.9)
+mesh = SubResource("mesh_post")
+
+[node name="Post4" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, -0.5, 0.9)
+mesh = SubResource("mesh_post")

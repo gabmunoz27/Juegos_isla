@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="2_slot"]
+[ext_resource type="PackedScene" path="res://models/pescador_caminar.glb" id="3_glb"]
+[ext_resource type="PackedScene" path="res://models/pescador_correr.glb" id="4_run"]
+[ext_resource type="PackedScene" path="res://models/pescador_acciones.glb" id="5_actions"]
+
+[sub_resource type="StandardMaterial3D" id="mat_shirt"]
+albedo_color = Color(0.95, 0.5, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_skin"]
+albedo_color = Color(0.96, 0.76, 0.62, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_straw"]
+albedo_color = Color(0.93, 0.8, 0.5, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_rod"]
+albedo_color = Color(0.4, 0.22, 0.16, 1)
+
+[sub_resource type="CapsuleMesh" id="mesh_body"]
+material = SubResource("mat_shirt")
+radius = 0.3
+height = 1.0
+radial_segments = 8
+rings = 2
+
+[sub_resource type="SphereMesh" id="mesh_head"]
+material = SubResource("mat_skin")
+radius = 0.23
+height = 0.46
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="mesh_nose"]
+material = SubResource("mat_skin")
+size = Vector3(0.08, 0.08, 0.1)
+
+[sub_resource type="CylinderMesh" id="mesh_brim"]
+material = SubResource("mat_straw")
+top_radius = 0.36
+bottom_radius = 0.38
+height = 0.05
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_crown"]
+material = SubResource("mat_straw")
+top_radius = 0.14
+bottom_radius = 0.18
+height = 0.16
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_rod"]
+material = SubResource("mat_rod")
+top_radius = 0.012
+bottom_radius = 0.025
+height = 1.4
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CapsuleShape3D" id="shape_body"]
+radius = 0.32
+height = 1.5
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+run_animation_source = ExtResource("4_run")
+actions_animation_source = ExtResource("5_actions")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.75, 0)
+shape = SubResource("shape_body")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("2_slot")
+model = ExtResource("3_glb")
+model_scale = 1.0
+model_offset = Vector3(0, 0, 0)
+model_rotation_degrees = Vector3(0, 180, 0)
+soften_size = 384
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.28, 0)
+mesh = SubResource("mesh_head")
+
+[node name="Nose" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.27, -0.24)
+mesh = SubResource("mesh_nose")
+
+[node name="HatBrim" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.47, 0)
+mesh = SubResource("mesh_brim")
+
+[node name="HatCrown" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.57, 0)
+mesh = SubResource("mesh_crown")
+
+[node name="RodPivot" type="Node3D" parent="."]
+visible = false
+
+[node name="Rod" type="MeshInstance3D" parent="RodPivot"]
+position = Vector3(0.28, 1.1, -0.55)
+rotation = Vector3(-1, 0, 0)
+mesh = SubResource("mesh_rod")
+
+[node name="RodTip" type="Marker3D" parent="RodPivot"]
+position = Vector3(0.28, 1.48, -1.14)

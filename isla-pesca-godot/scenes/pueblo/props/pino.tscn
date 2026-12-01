@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_h4nd7"]
+[ext_resource type="PackedScene" path="res://models/pueblo/pino.glb" id="2_gxu7v"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4bfit"]
+height = 2.5
+radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwito"]
+albedo_color = Color(0.7, 0.75, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obhbu"]
+material = SubResource("StandardMaterial3D_kwito")
+size = Vector3(6.5, 6.251596, 4.1648817)
+
+[node name="Pino" type="StaticBody3D" unique_id=1516604527]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1817469463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_4bfit")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1333454478]
+script = ExtResource("1_h4nd7")
+model = ExtResource("2_gxu7v")
+model_scale = 6.5
+model_offset = Vector3(0, 3.1332405, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=1677524486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.125798, 0.0111246705)
+mesh = SubResource("BoxMesh_obhbu")

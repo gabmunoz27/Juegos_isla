@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_fqilq"]
+[ext_resource type="PackedScene" path="res://models/pueblo/casa_pescador.glb" id="2_x26le"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o32qj"]
+size = Vector3(3.33692, 5.4, 3.729933)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqinm"]
+albedo_color = Color(0.93, 0.7, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0em2s"]
+material = SubResource("StandardMaterial3D_oqinm")
+size = Vector3(3.7076888, 5.4, 4.14437)
+
+[node name="CasaPescador" type="StaticBody3D" unique_id=1317544207]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=503240405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005683494, 2.7, 0.002543378)
+shape = SubResource("BoxShape3D_o32qj")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1461528376]
+script = ExtResource("1_fqilq")
+model = ExtResource("2_x26le")
+model_scale = 5.4
+model_offset = Vector3(0, 2.7, 0)
+soften_size = 256
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=894113267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005683494, 2.7, 0.002543378)
+mesh = SubResource("BoxMesh_0em2s")

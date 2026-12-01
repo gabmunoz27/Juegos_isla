@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b0"]
+material = SubResource("m0")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b1"]
+material = SubResource("m1")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b2"]
+material = SubResource("m2")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b3"]
+material = SubResource("m3")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b4"]
+material = SubResource("m4")
+size = Vector3(0.492, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m5"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b5"]
+material = SubResource("m5")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m6"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b6"]
+material = SubResource("m6")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m7"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b7"]
+material = SubResource("m7")
+size = Vector3(0.992, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m8"]
+albedo_color = Color(0.57, 0.41, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="b8"]
+material = SubResource("m8")
+size = Vector3(0.492, 0.396, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="m9"]
+albedo_color = Color(0.86, 0.62, 0.50, 1)
+
+[sub_resource type="BoxMesh" id="b9"]
+material = SubResource("m9")
+size = Vector3(0.992, 0.2, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="m10"]
+albedo_color = Color(0.86, 0.62, 0.50, 1)
+
+[sub_resource type="BoxMesh" id="b10"]
+material = SubResource("m10")
+size = Vector3(0.992, 0.2, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="m11"]
+albedo_color = Color(0.86, 0.62, 0.50, 1)
+
+[sub_resource type="BoxMesh" id="b11"]
+material = SubResource("m11")
+size = Vector3(0.992, 0.2, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="m12"]
+albedo_color = Color(0.86, 0.62, 0.50, 1)
+
+[sub_resource type="BoxMesh" id="b12"]
+material = SubResource("m12")
+size = Vector3(0.992, 0.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(4, 1, 0.8)
+
+[node name="malecon" type="StaticBody3D"]
+
+[node name="Piedra0" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.2, 0)
+mesh = SubResource("b0")
+
+[node name="Piedra1" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 0.2, 0)
+mesh = SubResource("b1")
+
+[node name="Piedra2" type="MeshInstance3D" parent="."]
+position = Vector3(2.5, 0.2, 0)
+mesh = SubResource("b2")
+
+[node name="Piedra3" type="MeshInstance3D" parent="."]
+position = Vector3(3.5, 0.2, 0)
+mesh = SubResource("b3")
+
+[node name="Piedra4" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, 0.6000000000000001, 0)
+mesh = SubResource("b4")
+
+[node name="Piedra5" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.6000000000000001, 0)
+mesh = SubResource("b5")
+
+[node name="Piedra6" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.6000000000000001, 0)
+mesh = SubResource("b6")
+
+[node name="Piedra7" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.6000000000000001, 0)
+mesh = SubResource("b7")
+
+[node name="Piedra8" type="MeshInstance3D" parent="."]
+position = Vector3(3.75, 0.6000000000000001, 0)
+mesh = SubResource("b8")
+
+[node name="Piedra9" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.9, 0)
+mesh = SubResource("b9")
+
+[node name="Piedra10" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 0.9, 0)
+mesh = SubResource("b10")
+
+[node name="Piedra11" type="MeshInstance3D" parent="."]
+position = Vector3(2.5, 0.9, 0)
+mesh = SubResource("b11")
+
+[node name="Piedra12" type="MeshInstance3D" parent="."]
+position = Vector3(3.5, 0.9, 0)
+mesh = SubResource("b12")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+position = Vector3(2,0.5,0)
+shape = SubResource("shape")

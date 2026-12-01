@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/model_slot.gd" id="1_lykqc"]
+[ext_resource type="PackedScene" path="res://models/pueblo/cajas.glb" id="2_e13bf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ol7of"]
+size = Vector3(0.94392836, 1.0671402, 1.035)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkek1"]
+albedo_color = Color(0.7, 0.35, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j6wyu"]
+material = SubResource("StandardMaterial3D_mkek1")
+size = Vector3(1.0488093, 1.0671402, 1.15)
+
+[node name="Cajas" type="StaticBody3D" unique_id=1607533063]
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=154204256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005358875, 0.5335701, 0)
+shape = SubResource("BoxShape3D_ol7of")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1970456551]
+script = ExtResource("1_lykqc")
+model = ExtResource("2_e13bf")
+model_scale = 1.15
+model_offset = Vector3(0, 0.5337104, 0)
+soften_size = 128
+
+[node name="Provisional" type="MeshInstance3D" parent="Visual" unique_id=1596703992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005358875, 0.5335701, 0)
+mesh = SubResource("BoxMesh_j6wyu")

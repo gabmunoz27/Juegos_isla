@@ -1,0 +1,22 @@
+Image 1 is the reference for the Ligurian fishing village. Create an individual game asset matching its matte, clean flat-shaded low-poly geometry, warm apricot light and restrained palette. Meshy single-image reconstruction input. Only one coherent object, isolated on white, no ground slab, environment, accessories around it, text, cast shadow or labels. Square canvas, near-orthographic three-quarter view, see front and side, slight elevation, full silhouette with clear margins. 
+01-casa-pescador
+A small two-storey ochre fisherman's cottage, chunky terracotta gabled roof with simple broad planes, teal shutters framing two small upper windows, sea-green front door with a worn limestone doorstep; one chimney. Cozy miniature proportions.
+
+02-casa-estrecha
+A distinctly tall narrow three-storey salmon pink townhouse on the Italian Riviera, asymmetrical front facade with vertically stacked cream framed windows and teal shutters, modest projecting stone balcony with solid parapet, dark green entry door, shallow terracotta pitched roof.
+
+03-casa-plaza
+A broad two-storey pale peach harbor house, shallow hip roof of terracotta, ochre masonry arch around a recessed central golden timber door, dark teal shutters, a few blush bougainvillea leaves attached tightly to one corner. Wide simple silhouette.
+
+04-roca-orilla
+One squat irregular shoreline boulder. Asymmetrical wedge, broad sloping warm peach granite sunlit top, dusty mauve and plum side faces, chipped angled lower edge, clean very low poly facets. No moss or water.
+
+05-penasco
+A single tall craggy angular cliff outcrop for a coastal bluff, steep vertical lavender-gray and rose sandstone faces, stepped broken ochre top, silhouette with two uneven peaks joined at base. Simple large polygon planes, no vegetation or sedimentary stripes.
+
+06-puesto-mercado
+One open-air produce stall like the reference, coral-red and cream striped sloped canvas awning on timber posts, attached counter with three integrated wooden bins containing simplified golden lemons, oranges and green produce. One joined structure with no loose crates or signs.
+
+07-cipres
+One Italian cypress tree. Upright, tall slender tapering spire with a gently irregular outline built from a few overlapping broad angular masses of dusty emerald and dark olive-green foliage, short visible warm brown trunk. Very simple matte low poly Mediterranean landscape prop. No soil or pot.
+
