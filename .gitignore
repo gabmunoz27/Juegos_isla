@@ -9,3 +9,5 @@ export_credentials.cfg
 *.zip
 /escena-web/
 /new-game-project/
+
+/isla-pesca-godot/_tmp/
