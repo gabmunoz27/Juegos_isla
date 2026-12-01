@@ -86,28 +86,8 @@ gizmo_extents = 0.35
 
 [node name="Frutera" type="Node3D" parent="Rutas" unique_id=1083293505]
 
-[node name="Mostrador" type="Marker3D" parent="Rutas/Frutera" unique_id=1553717169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, -3.6)
-gizmo_extents = 0.35
-
-[node name="Cajas" type="Marker3D" parent="Rutas/Frutera" unique_id=1905116140]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.95, 0.8, -3.35)
-gizmo_extents = 0.35
-
-[node name="Centro" type="Marker3D" parent="Rutas/Frutera" unique_id=1306359074]
-transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 8.7, 0.8, -3.65)
-gizmo_extents = 0.35
-
-[node name="Plaza" type="Marker3D" parent="Rutas/Frutera" unique_id=380827709]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.1, 0.5)
-gizmo_extents = 0.35
-
-[node name="SalidaIzq" type="Marker3D" parent="Rutas/Frutera" unique_id=808112512]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.2, 0.8, -3.6)
-gizmo_extents = 0.35
-
-[node name="Saludo" type="Marker3D" parent="Rutas/Frutera" unique_id=1325179812]
-transform = Transform3D(0.42261824, 0, 0.9063078, 0, 1, 0, -0.9063078, 0, 0.42261824, 6.2, 0.8, -2.45)
+[node name="Frente" type="Marker3D" parent="Rutas/Frutera" unique_id=1553717169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.8, -1.85)
 gizmo_extents = 0.35
 
 [node name="Nino" type="Node3D" parent="Rutas" unique_id=752433966]
@@ -213,7 +193,7 @@ velocidad = 0.6
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 
 [node name="Frutera" type="AnimatableBody3D" parent="." unique_id=2022207761]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, -3.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.8, -1.85)
 script = ExtResource("8_hqim1")
 acciones = ExtResource("9_djkwf")
 escala_modelo = 0.95

@@ -24,14 +24,7 @@ const RUTAS := {
 		["Giro", -9.25, -0.25, 0.0], ["Aproximacion", -9.45, -1.35, 0.0],
 		["Pelvis", -9.45, -1.86, 0.0], ["Mar", -9.0, 6.0, 0.0],
 	],
-	"Frutera": [
-		["Mostrador", 8.0, -3.6, 0.0], ["Cajas", 9.95, -3.35, -90.0], ["Centro", 8.7, -3.65, 10.0],
-		["Plaza", 4.0, 0.5, 0.0],
-		# Saludo fuera del puesto, junto a su esquina delantera izquierda: de cara
-		# a la cámara jugable, por encima del jugador en pantalla cuando éste está
-		# en SellSpot, y sin tapar la fruta del mostrador.
-		["SalidaIzq", 6.2, -3.6, -90.0], ["Saludo", 6.2, -2.45, 65.0],
-	],
+	"Frutera": [["Frente", 7.2, -1.85, 0.0]],
 	"Nino": [
 		["Mesita", 4.75, -0.55, 0.0], ["Pelota", 4.4, -0.2, 0.0], ["Despejado", 4.6, 0.6, 0.0],
 		["Juego", 4.6, 1.1, 215.0], ["Lanzamiento", 3.4, -0.6, 0.0],
@@ -122,14 +115,13 @@ func _build() -> void:
 			if m[0] in ["Mar", "LanchaMira", "Agua"]:
 				y = 0.0
 			elif quien == "Frutera":
-				y = PLAZA_Y  # dentro del puesto (el rayo daría en el toldo)
+				y = PLAZA_Y  # suelo de la plaza frente al puesto
 			mk.position = Vector3(m[1], y, m[2])
 			mk.rotation_degrees.y = m[3]
 			_own(mk, g)
 	# La pelvis del abuelo va sobre el asiento de la banca.
 	var pelvis := rutas.get_node("Abuelo/Pelvis") as Marker3D
 	pelvis.position.y = banca.get_meta("asiento") + GROSOR_ASIENTO
-	(rutas.get_node("Frutera/Plaza") as Marker3D).position.y = PLAZA_Y + 1.3
 
 	# --- Perchas: Marker3D en la cara superior de cada poste ---
 	var perchas := _own(Node3D.new(), _root) as Node3D
@@ -147,7 +139,7 @@ func _build() -> void:
 
 	# --- Vecinos ---
 	_humano("Abuelo", "abuelo", "res://scripts/vecinos/abuelo.gd", "Abuelo/Puerta", ESCALA_ABUELO, 0.6, null)
-	_humano("Frutera", "frutera", "res://scripts/vecinos/frutera.gd", "Frutera/Mostrador", 0.95, 0.85, null)
+	_humano("Frutera", "frutera", "res://scripts/vecinos/frutera.gd", "Frutera/Frente", 0.95, 0.85, null)
 	_humano("Nino", "nino", "res://scripts/vecinos/nino.gd", "Nino/Mesita", 0.87, 1.0, load(V + "nino_correr.glb"))
 	_humano("Pescador", "pescador_npc", "res://scripts/vecinos/pescador_vecino.gd", "Pescador/Lancha", 0.89, 1.0, null)
 	var perro := _animal("Perro", "perro", "res://scripts/vecinos/perro.gd", rutas.get_node("Perro/Reposo").position, 30.0, 0.63, 0.4758)
