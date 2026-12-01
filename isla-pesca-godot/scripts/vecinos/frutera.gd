@@ -9,7 +9,14 @@ extends Vecino
 @export var radio_llegada: float = 4.0
 
 const ORDENAR := &"Female_Stand_Pick_Fruit_Basket"
+## Saludo de Meshy: la mano queda pegada a la cara vista desde la cámara
+## alta, así que el saludo usa SALUDO_AMPLIO (creado en Godot).
 const SALUDAR := &"Wave_One_Hand"
+const SALUDO_AMPLIO := &"saludar_amplio"
+## Marcadores (Rutas/Frutera) para salir del puesto hasta el sitio del saludo.
+const SALIDA := ["SalidaIzq", "Saludo"]
+## Marcha algo más viva al salir a saludar (m/s).
+@export var velocidad_saludo: float = 1.3
 
 var _venta_pendiente: bool = false
 var _saludo_pendiente: bool = false
@@ -29,6 +36,24 @@ func _physics_process(delta: float) -> void:
 		if dentro and not _jugador_dentro:
 			_saludo_pendiente = true
 		_jugador_dentro = dentro
+
+
+## Saludo con el brazo derecho abierto y alto, separado de la cabeza, para
+## que la mano se lea desde la cámara jugable.
+func _crear_gestos() -> void:
+	var base := PosesHuesos.instantanea(ap, skel, &"Idle", 0.0)
+	var arriba_a := PosesHuesos.copiar(base)
+	PosesHuesos.brazo(skel, arriba_a, "Right", Vector3(-1.0, 0.2, 0.15), Vector3(-0.8, 0.6, 0.15))
+	var arriba_b := PosesHuesos.copiar(base)
+	PosesHuesos.brazo(skel, arriba_b, "Right", Vector3(-1.0, 0.2, 0.15), Vector3(-0.5, 0.86, 0.15))
+	var claves := [[0.0, base], [0.35, arriba_a]]
+	var t := 0.35
+	for i in 4:
+		t += 0.3
+		claves.append([t, arriba_b if i % 2 == 0 else arriba_a])
+	claves.append([t + 0.45, base])
+	ap.get_animation_library(&"").add_animation(SALUDO_AMPLIO, PosesHuesos.crear(ap, skel, claves,
+		PackedStringArray(["RightShoulder", "RightArm", "RightForeArm"]), t + 0.45, false))
 
 
 func _rutina() -> void:
@@ -54,12 +79,14 @@ func _pausa_en_puesto(nombre: String) -> void:
 	var t := 0.0
 	var ordeno := false
 	while t < dur:
-		if _venta_pendiente:
-			await _atender()
-			return
+		# El saludo va antes: si el jugador vende nada más llegar, la entrega
+		# se hace fuera, a la vista, tras saludar.
 		if _saludo_pendiente:
 			await _saludar()
 			continue
+		if _venta_pendiente:
+			await _atender()
+			return
 		if not ordeno and nombre != "Centro":
 			ordeno = true
 			mirada.soltar()
@@ -74,16 +101,32 @@ func _pausa_en_puesto(nombre: String) -> void:
 	mirada.soltar()
 
 
+## Sale por el lateral izquierdo del puesto hasta su esquina delantera, de
+## cara a la cámara jugable: así se ven la mano que saluda y la fruta del
+## mostrador. Si el jugador vende mientras tanto, le atiende allí mismo.
 func _saludar() -> void:
 	_saludo_pendiente = false
 	if not is_instance_valid(jugador):
 		return
+	var volver := global_position
 	var giro_antes := rotation.y
 	mirada.mirar(jugador, Vector3.ZERO, 1.0)
+	for n in SALIDA:
+		await ir_a(rutinas.punto("Frutera/" + n).global_position, false, velocidad_saludo)
 	await girar_hacia(jugador.global_position)
-	await actuar(SALUDAR, 0.25, 1.1, 0.3, 2.6)
+	await actuar(SALUDO_AMPLIO, 0.25)
+	if _venta_pendiente:
+		_venta_pendiente = false
+		await girar_hacia(jugador.global_position)
+		await _entregar()
 	quieto(0.3)
+	await esperar(0.6)
+	for i in range(SALIDA.size() - 2, -1, -1):
+		await ir_a(rutinas.punto("Frutera/" + SALIDA[i]).global_position, false, velocidad_saludo)
+	mirada.soltar()
+	await ir_a(volver)
 	await girar_a(giro_antes)
+	quieto(0.25)
 
 
 ## Venta: vuelve detrás del mostrador, mira al jugador y le "entrega" la compra.
@@ -91,9 +134,14 @@ func _atender() -> void:
 	_venta_pendiente = false
 	_saludo_pendiente = false
 	await _ir("Mostrador")
+	await _entregar()
+	mirada.soltar()
+
+
+## Gesto de entregar la compra (tramo del clip de ordenar la fruta).
+func _entregar() -> void:
 	if is_instance_valid(jugador):
 		mirada.mirar(jugador, Vector3.ZERO, 1.0)
 	await actuar(ORDENAR, 0.25, 1.2, 0.4, 1.9)
 	quieto(0.3)
 	await esperar(1.5)
-	mirada.soltar()

@@ -27,175 +27,183 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_e8sui"]
 size = Vector3(1.235, 0.7284628, 0.47497806)
 
-[node name="Vecinos" type="Node3D" unique_id=1810381896]
+[node name="Vecinos" type="Node3D" unique_id=2084096455]
 script = ExtResource("1_e8sui")
 
-[node name="Mobiliario" type="Node3D" parent="." unique_id=908698691]
+[node name="Mobiliario" type="Node3D" parent="." unique_id=1546793734]
 
-[node name="Banca" type="StaticBody3D" parent="Mobiliario" unique_id=1835618966]
+[node name="Banca" type="StaticBody3D" parent="Mobiliario" unique_id=1967265065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0.80000114, -1.9361233)
 metadata/asiento = 1.1255011444091796
 
 [node name="Visual" type="Node3D" parent="Mobiliario/Banca" unique_id=2062727228 instance=ExtResource("2_npcky")]
 transform = Transform3D(1.3, 0, 0, 0, 0.9712838, 0, 0, 0, 1.15, 0, 0.3628143, 0)
 
-[node name="Collision" type="CollisionShape3D" parent="Mobiliario/Banca" unique_id=1751721337]
+[node name="Collision" type="CollisionShape3D" parent="Mobiliario/Banca" unique_id=1232978370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3642314, 0)
 shape = SubResource("BoxShape3D_e8sui")
 
 [node name="PosteMuelle" type="StaticBody3D" parent="Mobiliario" unique_id=1975209849 instance=ExtResource("3_hkihg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.8099996, 15.65)
 
-[node name="PosteEmbarcadero" type="StaticBody3D" parent="Mobiliario" unique_id=1208583 instance=ExtResource("3_hkihg")]
+[node name="PosteEmbarcadero" type="StaticBody3D" parent="Mobiliario" unique_id=600780720 instance=ExtResource("3_hkihg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.24, 0.8099996, 0.87)
 
 [node name="CajasEmbarcadero" type="StaticBody3D" parent="Mobiliario" unique_id=1607533063 instance=ExtResource("4_6opao")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 14.1, 0.80000114, -1.45)
 
-[node name="Rutas" type="Node3D" parent="." unique_id=458200725]
+[node name="Rutas" type="Node3D" parent="." unique_id=393950198]
 
-[node name="Abuelo" type="Node3D" parent="Rutas" unique_id=869362718]
+[node name="Abuelo" type="Node3D" parent="Rutas" unique_id=300823159]
 
-[node name="Puerta" type="Marker3D" parent="Rutas/Abuelo" unique_id=973308063]
+[node name="Puerta" type="Marker3D" parent="Rutas/Abuelo" unique_id=1618389094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.80000114, -0.7)
 gizmo_extents = 0.35
 
-[node name="Plaza" type="Marker3D" parent="Rutas/Abuelo" unique_id=1062428499]
+[node name="Plaza" type="Marker3D" parent="Rutas/Abuelo" unique_id=945262493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.80000114, 0.85)
 gizmo_extents = 0.35
 
-[node name="Borde" type="Marker3D" parent="Rutas/Abuelo" unique_id=743932519]
+[node name="Borde" type="Marker3D" parent="Rutas/Abuelo" unique_id=886397484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.80000114, 0.25)
 gizmo_extents = 0.35
 
-[node name="Giro" type="Marker3D" parent="Rutas/Abuelo" unique_id=785993694]
+[node name="Giro" type="Marker3D" parent="Rutas/Abuelo" unique_id=1549943373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.80000114, -0.25)
 gizmo_extents = 0.35
 
-[node name="Aproximacion" type="Marker3D" parent="Rutas/Abuelo" unique_id=1000796047]
+[node name="Aproximacion" type="Marker3D" parent="Rutas/Abuelo" unique_id=673531782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0.80000114, -1.35)
 gizmo_extents = 0.35
 
-[node name="Pelvis" type="Marker3D" parent="Rutas/Abuelo" unique_id=403464898]
+[node name="Pelvis" type="Marker3D" parent="Rutas/Abuelo" unique_id=1617864206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 1.2005012, -1.86)
 gizmo_extents = 0.35
 
-[node name="Mar" type="Marker3D" parent="Rutas/Abuelo" unique_id=1106595096]
+[node name="Mar" type="Marker3D" parent="Rutas/Abuelo" unique_id=1673199601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 6)
 gizmo_extents = 0.35
 
-[node name="Frutera" type="Node3D" parent="Rutas" unique_id=1275082543]
+[node name="Frutera" type="Node3D" parent="Rutas" unique_id=1083293505]
 
-[node name="Mostrador" type="Marker3D" parent="Rutas/Frutera" unique_id=2014540862]
+[node name="Mostrador" type="Marker3D" parent="Rutas/Frutera" unique_id=1553717169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, -3.6)
 gizmo_extents = 0.35
 
-[node name="Cajas" type="Marker3D" parent="Rutas/Frutera" unique_id=624113009]
+[node name="Cajas" type="Marker3D" parent="Rutas/Frutera" unique_id=1905116140]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.95, 0.8, -3.35)
 gizmo_extents = 0.35
 
-[node name="Centro" type="Marker3D" parent="Rutas/Frutera" unique_id=104311285]
+[node name="Centro" type="Marker3D" parent="Rutas/Frutera" unique_id=1306359074]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 8.7, 0.8, -3.65)
 gizmo_extents = 0.35
 
-[node name="Plaza" type="Marker3D" parent="Rutas/Frutera" unique_id=385826534]
+[node name="Plaza" type="Marker3D" parent="Rutas/Frutera" unique_id=380827709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.1, 0.5)
 gizmo_extents = 0.35
 
-[node name="Nino" type="Node3D" parent="Rutas" unique_id=1438750184]
+[node name="SalidaIzq" type="Marker3D" parent="Rutas/Frutera" unique_id=808112512]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.2, 0.8, -3.6)
+gizmo_extents = 0.35
 
-[node name="Mesita" type="Marker3D" parent="Rutas/Nino" unique_id=637190915]
+[node name="Saludo" type="Marker3D" parent="Rutas/Frutera" unique_id=1325179812]
+transform = Transform3D(0.42261824, 0, 0.9063078, 0, 1, 0, -0.9063078, 0, 0.42261824, 6.2, 0.8, -2.45)
+gizmo_extents = 0.35
+
+[node name="Nino" type="Node3D" parent="Rutas" unique_id=752433966]
+
+[node name="Mesita" type="Marker3D" parent="Rutas/Nino" unique_id=2117687788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0.80000114, -0.55)
 gizmo_extents = 0.35
 
-[node name="Pelota" type="Marker3D" parent="Rutas/Nino" unique_id=304983346]
+[node name="Pelota" type="Marker3D" parent="Rutas/Nino" unique_id=1058693402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.80000114, -0.2)
 gizmo_extents = 0.35
 
-[node name="Despejado" type="Marker3D" parent="Rutas/Nino" unique_id=270894852]
+[node name="Despejado" type="Marker3D" parent="Rutas/Nino" unique_id=2044349032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.80000114, 0.6)
 gizmo_extents = 0.35
 
-[node name="Juego" type="Marker3D" parent="Rutas/Nino" unique_id=2133557999]
+[node name="Juego" type="Marker3D" parent="Rutas/Nino" unique_id=462536668]
 transform = Transform3D(-0.81915206, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, -0.81915206, 4.6, 0.80000114, 1.1)
 gizmo_extents = 0.35
 
-[node name="Lanzamiento" type="Marker3D" parent="Rutas/Nino" unique_id=1167141407]
+[node name="Lanzamiento" type="Marker3D" parent="Rutas/Nino" unique_id=832699597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.80000114, -0.6)
 gizmo_extents = 0.35
 
-[node name="Perro" type="Node3D" parent="Rutas" unique_id=778636208]
+[node name="Perro" type="Node3D" parent="Rutas" unique_id=47086923]
 
-[node name="Reposo" type="Marker3D" parent="Rutas/Perro" unique_id=382656746]
+[node name="Reposo" type="Marker3D" parent="Rutas/Perro" unique_id=450952154]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -10.85, 0.80000114, -0.9)
 gizmo_extents = 0.35
 
-[node name="Paso1" type="Marker3D" parent="Rutas/Perro" unique_id=1256164503]
+[node name="Paso1" type="Marker3D" parent="Rutas/Perro" unique_id=2132062197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0.80000114, 0.35)
 gizmo_extents = 0.35
 
-[node name="Paso2" type="Marker3D" parent="Rutas/Perro" unique_id=1079478573]
+[node name="Paso2" type="Marker3D" parent="Rutas/Perro" unique_id=574162849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.80000114, 0.55)
 gizmo_extents = 0.35
 
-[node name="Paso3" type="Marker3D" parent="Rutas/Perro" unique_id=1076784346]
+[node name="Paso3" type="Marker3D" parent="Rutas/Perro" unique_id=20490311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.80000114, 1.05)
 gizmo_extents = 0.35
 
-[node name="Pescador" type="Node3D" parent="Rutas" unique_id=1794706003]
+[node name="Pescador" type="Node3D" parent="Rutas" unique_id=2031772441]
 
-[node name="Lancha" type="Marker3D" parent="Rutas/Pescador" unique_id=541598831]
+[node name="Lancha" type="Marker3D" parent="Rutas/Pescador" unique_id=1671062248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.81, 3)
 gizmo_extents = 0.35
 
-[node name="LanchaMira" type="Marker3D" parent="Rutas/Pescador" unique_id=1345170655]
+[node name="LanchaMira" type="Marker3D" parent="Rutas/Pescador" unique_id=1148424060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0, 5.6)
 gizmo_extents = 0.35
 
-[node name="Paseo" type="Marker3D" parent="Rutas/Pescador" unique_id=1807112350]
+[node name="Paseo" type="Marker3D" parent="Rutas/Pescador" unique_id=520351147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0.80000114, 1.2)
 gizmo_extents = 0.35
 
-[node name="Cajas" type="Marker3D" parent="Rutas/Pescador" unique_id=988958530]
+[node name="Cajas" type="Marker3D" parent="Rutas/Pescador" unique_id=1108016596]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.05, 0.80000114, -0.55)
 gizmo_extents = 0.35
 
-[node name="Embarcadero" type="Marker3D" parent="Rutas/Pescador" unique_id=2112610509]
+[node name="Embarcadero" type="Marker3D" parent="Rutas/Pescador" unique_id=452737787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0.7999996, -0.1)
 gizmo_extents = 0.35
 
-[node name="Puesto" type="Marker3D" parent="Rutas/Pescador" unique_id=165353294]
+[node name="Puesto" type="Marker3D" parent="Rutas/Pescador" unique_id=2055446309]
 transform = Transform3D(0.6481199, 0, 0.76153827, 0, 1, 0, -0.76153827, 0, 0.6481199, 18.65, 0.7999996, 2)
 gizmo_extents = 0.35
 
-[node name="Agua" type="Marker3D" parent="Rutas/Pescador" unique_id=1852526727]
+[node name="Agua" type="Marker3D" parent="Rutas/Pescador" unique_id=977371859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0, 6.4)
 gizmo_extents = 0.35
 
-[node name="Perchas" type="Node3D" parent="." unique_id=812772786]
+[node name="Perchas" type="Node3D" parent="." unique_id=26651296]
 
-[node name="PosteMalecon" type="Marker3D" parent="Perchas" unique_id=1886028032]
+[node name="PosteMalecon" type="Marker3D" parent="Perchas" unique_id=1315004170]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 5.6, 1.4100002, 3.1)
 
-[node name="PosteMercado" type="Marker3D" parent="Perchas" unique_id=630024800]
+[node name="PosteMercado" type="Marker3D" parent="Perchas" unique_id=570590864]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 9.6, 1.4100002, 2.2)
 
-[node name="PosteRampa" type="Marker3D" parent="Perchas" unique_id=1945013134]
+[node name="PosteRampa" type="Marker3D" parent="Perchas" unique_id=450444178]
 transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, 13, 1.4100002, 0.4)
 
-[node name="PostePaseo" type="Marker3D" parent="Perchas" unique_id=1703290198]
+[node name="PostePaseo" type="Marker3D" parent="Perchas" unique_id=590107123]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -5.6, 1.4100002, 2.6)
 
-[node name="PosteFarol" type="Marker3D" parent="Perchas" unique_id=852448149]
+[node name="PosteFarol" type="Marker3D" parent="Perchas" unique_id=692606169]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, -9.4, 1.4100002, 1.4)
 
-[node name="PosteMuelle" type="Marker3D" parent="Perchas" unique_id=1452601050]
+[node name="PosteMuelle" type="Marker3D" parent="Perchas" unique_id=1106345433]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 2.3, 1.4099996, 15.65)
 
-[node name="PosteEmbarcadero" type="Marker3D" parent="Perchas" unique_id=1743900568]
+[node name="PosteEmbarcadero" type="Marker3D" parent="Perchas" unique_id=1786599829]
 transform = Transform3D(-0.6427875, 0, -0.76604456, 0, 1, 0, 0.76604456, 0, -0.6427875, 16.24, 1.4099996, 0.87)
 
-[node name="Abuelo" type="AnimatableBody3D" parent="." unique_id=1846780709]
+[node name="Abuelo" type="AnimatableBody3D" parent="." unique_id=1651795694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.80000114, -0.7)
 script = ExtResource("5_aaogp")
 acciones = ExtResource("6_4152q")
@@ -204,7 +212,7 @@ velocidad = 0.6
 [node name="Visual" type="Node3D" parent="Abuelo" unique_id=842769543 instance=ExtResource("7_h3umq")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 
-[node name="Frutera" type="AnimatableBody3D" parent="." unique_id=1848310675]
+[node name="Frutera" type="AnimatableBody3D" parent="." unique_id=2022207761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, -3.6)
 script = ExtResource("8_hqim1")
 acciones = ExtResource("9_djkwf")
@@ -214,7 +222,7 @@ velocidad = 0.85
 [node name="Visual" type="Node3D" parent="Frutera" unique_id=877843965 instance=ExtResource("10_5y1ea")]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
 
-[node name="Nino" type="AnimatableBody3D" parent="." unique_id=1486932836]
+[node name="Nino" type="AnimatableBody3D" parent="." unique_id=618327368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0.80000114, -0.55)
 script = ExtResource("11_rhplj")
 acciones = ExtResource("12_yk45g")
@@ -224,7 +232,7 @@ escala_modelo = 0.87
 [node name="Visual" type="Node3D" parent="Nino" unique_id=1830796662 instance=ExtResource("14_y1geu")]
 transform = Transform3D(0.87, 0, 0, 0, 0.87, 0, 0, 0, 0.87, 0, 0, 0)
 
-[node name="Pescador" type="AnimatableBody3D" parent="." unique_id=752397194]
+[node name="Pescador" type="AnimatableBody3D" parent="." unique_id=1984018931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.81, 3)
 script = ExtResource("15_8tikw")
 acciones = ExtResource("16_cr5p7")
@@ -233,14 +241,14 @@ escala_modelo = 0.89
 [node name="Visual" type="Node3D" parent="Pescador" unique_id=114506453 instance=ExtResource("17_pg8bp")]
 transform = Transform3D(0.89, 0, 0, 0, 0.89, 0, 0, 0, 0.89, 0, 0, 0)
 
-[node name="Perro" type="AnimatableBody3D" parent="." unique_id=2014914914]
+[node name="Perro" type="AnimatableBody3D" parent="." unique_id=1612373733]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -10.85, 0.80000114, -0.9)
 script = ExtResource("18_np13l")
 
 [node name="Visual" type="Node3D" parent="Perro" unique_id=958125958 instance=ExtResource("19_5yti3")]
 transform = Transform3D(0.545596, 0, 0.315, 0, 0.63, 0, -0.315, 0, 0.545596, 0, 0.299754, 0)
 
-[node name="GaviotaA" type="AnimatableBody3D" parent="." unique_id=1920589623]
+[node name="GaviotaA" type="AnimatableBody3D" parent="." unique_id=400016594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 1.4100002, 3.1)
 script = ExtResource("20_unv2a")
 ruta = PackedStringArray("PosteMalecon", "PosteEmbarcadero", "PosteRampa", "PosteMalecon", "PosteMuelle")
@@ -250,7 +258,7 @@ arco_lateral = 5.0
 [node name="Visual" type="Node3D" parent="GaviotaA" unique_id=655750787 instance=ExtResource("21_vmu3v")]
 transform = Transform3D(0.87326616, 0, -0.2177297, 0, 0.9, 0, 0.2177297, 0, 0.87326616, 0, 0.2322, 0)
 
-[node name="GaviotaB" type="AnimatableBody3D" parent="." unique_id=801451342]
+[node name="GaviotaB" type="AnimatableBody3D" parent="." unique_id=501347693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.4099996, 15.65)
 script = ExtResource("20_unv2a")
 ruta = PackedStringArray("PosteMuelle", "PostePaseo", "PosteFarol", "PosteMuelle", "PosteMercado")
@@ -258,10 +266,10 @@ percha_inicial = "PosteMuelle"
 retraso_inicial = 9.0
 arco_lateral = 1.5
 
-[node name="Visual" type="Node3D" parent="GaviotaB" unique_id=307931329 instance=ExtResource("21_vmu3v")]
+[node name="Visual" type="Node3D" parent="GaviotaB" unique_id=1357688915 instance=ExtResource("21_vmu3v")]
 transform = Transform3D(0.87326616, 0, -0.2177297, 0, 0.9, 0, 0.2177297, 0, 0.87326616, 0, 0.2322, 0)
 
-[node name="Pelota" type="Node3D" parent="." unique_id=1919253391]
+[node name="Pelota" type="Node3D" parent="." unique_id=715868521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.93000114, -0.2)
 script = ExtResource("22_laxi2")
 

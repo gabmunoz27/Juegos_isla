@@ -27,6 +27,10 @@ const RUTAS := {
 	"Frutera": [
 		["Mostrador", 8.0, -3.6, 0.0], ["Cajas", 9.95, -3.35, -90.0], ["Centro", 8.7, -3.65, 10.0],
 		["Plaza", 4.0, 0.5, 0.0],
+		# Saludo fuera del puesto, junto a su esquina delantera izquierda: de cara
+		# a la cámara jugable, por encima del jugador en pantalla cuando éste está
+		# en SellSpot, y sin tapar la fruta del mostrador.
+		["SalidaIzq", 6.2, -3.6, -90.0], ["Saludo", 6.2, -2.45, 65.0],
 	],
 	"Nino": [
 		["Mesita", 4.75, -0.55, 0.0], ["Pelota", 4.4, -0.2, 0.0], ["Despejado", 4.6, 0.6, 0.0],

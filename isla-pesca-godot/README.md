@@ -157,7 +157,7 @@ En el pueblo hay cinco vecinos con rutina propia: el abuelo, la frutera, el niñ
 | Vecino | De Meshy (Animate, sobre su rig) | Creadas en Godot |
 |---|---|---|
 | Abuelo | Walking (incluida con el rig), Idle (0), Stand_to_Sit_Transition_M (57), Chair_Sit_Idle_M (33), Sit_to_Stand_Transition_M (53) | Giro de cabeza hacia los botes y las gaviotas (`MiradaHueso`). Compensación de la cadera entre clips para que no salte en la banca |
-| Frutera | Walking, Idle (0), Female_Stand_Pick_Fruit_Basket (278) para ordenar y entregar, Wave_One_Hand (290) | Mirada a la plaza y al jugador |
+| Frutera | Walking, Idle (0), Female_Stand_Pick_Fruit_Basket (278) para ordenar y entregar, Wave_One_Hand (290, ya no se usa en el saludo) | `saludar_amplio`: brazo derecho abierto para que la mano se lea desde la cámara jugable. Mirada a la plaza y al jugador |
 | Niño | Walking y Running (incluidas con el rig), Idle (0), Female_Crouch_Pick_Throw_Forward (280), de la que se usa solo el tramo de agacharse y recoger (0–1,55 s) | `sostener`, `lanzar_abajo` (suelta a 0,6 s) y `aplaudir`, hechas sobre los huesos de los brazos a partir de la pose Idle. Mirada al perro y a la pelota |
 | Pescador | Walking, Idle (0), Wave_One_Hand (290), Male_Bend_Over_Pick_Up (276), Over_Shoulder_Throw (421): el lance de 2,35–3,5 s y la pose de espera de 1,9 s, como el protagonista | Mirada a la boya y al protagonista |
 | Perro | Ninguna. La API de Meshy solo crea rigs bípedos y rechazó los clips de perro | Todas, con la malla separada en piezas: `quieto`, `menear`, `caminar`, `correr`, `caminar_boca`, `correr_boca`, `sentado`, `olfatear`, `invitar`, `ladrar` (mandíbula, cabeza y pecho sincronizados con el sonido), `recoger` y `soltar` |
