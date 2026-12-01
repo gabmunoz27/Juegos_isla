@@ -1,6 +1,11 @@
 class_name Player
 extends CharacterBody3D
 ## Pescador: camina con WASD en relación con la cámara y no se cae al agua.
+## Pesca con la caña en la mano derecha (PescaAnim): prepara, lanza (la boya
+## sale de la punta en el golpe), espera, nota la picada, recoge y guarda.
+
+## La caña pasa por delante en el golpe: main suelta la boya desde la punta.
+signal line_released
 
 @export var speed: float = 3.6
 ## Escena con la animación de correr (de Meshy). Se suma al AnimationPlayer del modelo.
@@ -12,17 +17,11 @@ extends CharacterBody3D
 ## Momento de la animación de caminar que se usa como pose quieta si no hay "Idle".
 @export var idle_pose_time: float = 0.27
 
-@export_group("Tramos de las acciones (segundos)")
-## Lance: tramo de Over_Shoulder_Throw en que suelta la boya.
-@export var cast_from: float = 2.35
-@export var cast_to: float = 3.5
-@export var cast_speed: float = 1.6
-## Pose de espera con los brazos al frente, como sosteniendo la caña.
-@export var hold_pose_time: float = 1.9
-## Tirón al atrapar: tramo de Pull_Radish.
-@export var pull_from: float = 2.9
-@export var pull_to: float = 3.8
-@export var pull_speed: float = 1.4
+@export_group("Pesca")
+## Velocidad de la animación del lance (preparación + golpe).
+@export var cast_speed: float = 1.0
+## Sin esqueleto (formas primitivas): segundos hasta soltar la boya.
+@export var fallback_release: float = 0.35
 @export var turn_speed: float = 12.0
 @export var gravity: float = 20.0
 ## Distancia por delante en la que se busca suelo antes de dar un paso.
@@ -37,6 +36,9 @@ var _run_name: StringName = &""
 var _moving: bool = false
 var _busy: bool = false  # una acción (lance, espera, tirón, festejo) manda sobre la pose quieta
 var _sequence: int = 0
+var _skeleton: Skeleton3D
+var _hand_rod: Node3D  # caña en la mano (BoneAttachment3D)
+var _hand_tip: Marker3D
 
 @onready var visual: Node3D = $Visual
 @onready var rod_pivot: Node3D = $RodPivot
@@ -50,7 +52,11 @@ func _ready() -> void:
 
 ## Muestra u oculta la caña (solo se ve mientras pesca).
 func show_rod(value: bool) -> void:
-	rod_pivot.visible = value
+	if _hand_rod:
+		_hand_rod.visible = value
+		rod_pivot.visible = false
+	else:
+		rod_pivot.visible = value
 
 
 func _physics_process(delta: float) -> void:
@@ -99,6 +105,8 @@ func face(direction: Vector3, delta: float = 1.0) -> void:
 
 
 func rod_tip_position() -> Vector3:
+	if _hand_rod:
+		return PescaAnim.punta_global(_skeleton, _hand_tip)
 	return rod_tip.global_position
 
 
@@ -113,35 +121,74 @@ func _has_ground_ahead(horizontal: Vector3) -> bool:
 # --- Animación del modelo de Meshy -------------------------------------------
 
 const IDLE := &"Idle"
-const THROW := &"Over_Shoulder_Throw"
-const PULL := &"Pull_Radish"
 const CHEER := &"Cheer_with_One_Hand_Up"
 
 
-## Lanza la boya y se queda sosteniendo la caña.
+## Prepara y lanza. Emite line_released cuando la caña pasa por delante y
+## termina sosteniendo la caña al frente (pesca_espera).
 func play_cast() -> void:
-	if not _has(THROW):
+	var id := _begin_action()
+	show_rod(true)
+	if not _has(PescaAnim.LANCE):
+		await get_tree().create_timer(fallback_release).timeout
+		if id == _sequence:
+			line_released.emit()
 		return
-	var id := _begin_action()
 	_anim.speed_scale = 1.0
-	_anim.play_section(THROW, cast_from, cast_to, 0.15, cast_speed)
-	await _anim.animation_finished
+	_anim.play(PescaAnim.LANCE, 0.15, cast_speed)
+	while id == _sequence and _anim.current_animation == PescaAnim.LANCE \
+			and _anim.current_animation_position < PescaAnim.SUELTA:
+		await get_tree().process_frame
+	if id != _sequence:
+		return
+	line_released.emit()
+	while id == _sequence and _anim.is_playing() and _anim.current_animation == PescaAnim.LANCE:
+		await get_tree().process_frame
 	if id == _sequence:
-		_hold_pose()
+		_play_loop(PescaAnim.ESPERA, 0.2)
 
 
-## Tira de la caña y festeja el pez.
-func play_catch() -> void:
+## La punta cabecea mientras pica.
+func play_bite() -> void:
+	if _busy and _has(PescaAnim.PICADA):
+		_play_loop(PescaAnim.PICADA, 0.08)
+
+
+## Vuelve a sostener quieto (la picada terminó sin tirar).
+func play_wait() -> void:
+	if _busy and _has(PescaAnim.ESPERA):
+		_play_loop(PescaAnim.ESPERA, 0.15)
+
+
+## Recoge el sedal: clava (si `strike`) y gira el carrete hasta stop_reel().
+func play_reel(strike: bool) -> void:
 	var id := _begin_action()
+	show_rod(true)
+	if not _has(PescaAnim.RECOGER):
+		return
 	_anim.speed_scale = 1.0
-	if _has(PULL):
-		show_rod(true)
-		_anim.play_section(PULL, pull_from, pull_to, 0.1, pull_speed)
-		await _anim.animation_finished
-		show_rod(false)
+	if strike:
+		_anim.play(PescaAnim.TIRON, 0.05)
+		await get_tree().create_timer(PescaAnim.LARGO_TIRON).timeout
 		if id != _sequence:
 			return
-	play_cheer(id)
+	_play_loop(PescaAnim.RECOGER, 0.12)
+
+
+## Baja y guarda la caña; luego festeja o vuelve a la pose quieta.
+func play_recover(cheer: bool) -> void:
+	var id := _begin_action()
+	if _has(PescaAnim.GUARDAR):
+		_anim.speed_scale = 1.0
+		_anim.play(PescaAnim.GUARDAR, 0.12)
+		await get_tree().create_timer(PescaAnim.LARGO_GUARDAR).timeout
+		if id != _sequence:
+			return
+	show_rod(false)
+	if cheer:
+		play_cheer(id)
+	else:
+		play_idle()
 
 
 ## Festeja con la mano en alto y vuelve a la pose quieta.
@@ -158,7 +205,7 @@ func play_cheer(id: int = -1) -> void:
 		play_idle()
 
 
-## Vuelve a la pose quieta (por ejemplo, si el pez se escapa).
+## Vuelve a la pose quieta.
 func play_idle() -> void:
 	_sequence += 1
 	_busy = false
@@ -171,10 +218,9 @@ func _begin_action() -> int:
 	return _sequence
 
 
-func _hold_pose() -> void:
-	_anim.play(THROW, 0.2)
-	_anim.seek(hold_pose_time, true)
-	_anim.pause()
+func _play_loop(anim_name: StringName, blend: float) -> void:
+	_anim.speed_scale = 1.0
+	_anim.play(anim_name, blend)
 
 
 func _has(anim_name: StringName) -> bool:
@@ -190,10 +236,16 @@ func _setup_animations() -> void:
 	if names.is_empty():
 		_anim = null
 		return
+	# Biblioteca propia: la del .glb es un recurso compartido entre recargas.
+	var original := _anim.get_animation_library(&"")
+	var library := AnimationLibrary.new()
+	for n in names:
+		library.add_animation(n, original.get_animation(n).duplicate())
+	_anim.remove_animation_library(&"")
+	_anim.add_animation_library(&"", library)
 	_walk_name = names[0]
 	_anim.get_animation(_walk_name).loop_mode = Animation.LOOP_LINEAR
 	_run_name = _walk_name
-	var library := _anim.get_animation_library(&"")
 	for anim in _copy_animations(run_animation_source):
 		library.add_animation(&"correr", anim)
 		_run_name = &"correr"
@@ -202,10 +254,18 @@ func _setup_animations() -> void:
 		library.add_animation(StringName(anim.resource_name), anim)
 	if _has(IDLE):
 		_anim.get_animation(IDLE).loop_mode = Animation.LOOP_LINEAR
-	for one_shot in [THROW, PULL, CHEER]:
-		if _has(one_shot):
-			_anim.get_animation(one_shot).loop_mode = Animation.LOOP_NONE
+	if _has(CHEER):
+		_anim.get_animation(CHEER).loop_mode = Animation.LOOP_NONE
 	_anim.get_animation(_run_name).loop_mode = Animation.LOOP_LINEAR
+	var skeletons := visual.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty() or not _has(IDLE):
+		return
+	_skeleton = skeletons[0]
+	PescaAnim.crear(_anim, _skeleton, PosesHuesos.instantanea(_anim, _skeleton, IDLE, 0.0))
+	var rod := PescaAnim.montar_cana(_skeleton)
+	_hand_rod = rod[0]
+	_hand_tip = rod[1]
+	rod_pivot.visible = false
 
 
 ## Copia las animaciones de otro .glb con el mismo esqueleto.
@@ -230,11 +290,13 @@ func _update_animation(moving: bool) -> void:
 		return
 	if moving:
 		if not _moving or _busy:
+			if _busy:
+				show_rod(false)
 			_sequence += 1
 			_busy = false
 			_anim.speed_scale = run_animation_speed
 			_anim.play(_run_name, 0.15)
-	elif _moving:
+	elif _moving and not _busy:
 		_set_idle_pose()
 	_moving = moving
 

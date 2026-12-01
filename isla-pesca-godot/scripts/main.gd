@@ -2,7 +2,7 @@ extends Node3D
 ## Reglas del prototipo: pescar en la punta del muelle, vender en el quiosco
 ## y completar la jornada al llegar a la meta de monedas.
 
-enum Fishing { IDLE, CASTING, WAITING, BITE }
+enum Fishing { IDLE, CASTING, WAITING, BITE, REELING }
 
 ## Se emite al vender (los vecinos reaccionan).
 signal sold(fish_count: int)
@@ -19,6 +19,16 @@ signal fishing_changed(new_state: int)
 @export var sell_radius: float = 1.9
 ## Pausa tras terminar un intento: una pulsación repetida no relanza la boya sin querer.
 @export var retry_delay: float = 0.5
+
+@export_group("Aparejo")
+## Largo del sedal que cuelga de la punta antes del lance (m).
+@export var hang_length: float = 0.38
+## Vuelo de la boya desde que sale de la punta hasta el agua (s).
+@export var cast_flight_time: float = 0.8
+## Velocidad de recogida (m/s).
+@export var reel_speed: float = 3.0
+## Tiempo de bajar y guardar la caña antes de poder moverse (s).
+@export var recover_time: float = 0.5
 ## Nombre del sitio de venta en los avisos («quiosco», «mercado»…).
 @export var market_name: String = "quiosco"
 
@@ -37,8 +47,16 @@ var _timer: float = 0.0
 var _cooldown: float = 0.0
 var _bobber: Node3D
 var _line_mesh: ImmediateMesh
-var _cast_start: Vector3
 var _cast_end: Vector3
+## La boya cuelga de la punta hasta que el golpe la suelta.
+var _released: bool = false
+var _hang_velocity: Vector3 = Vector3.ZERO
+var _line_sag: float = 0.0
+## Recogida: puntos por los que vuelve la boya y distancia ya recorrida.
+var _reel_path: PackedVector3Array = PackedVector3Array()
+var _reel_done: float = 0.0
+var _reel_caught: bool = false
+var _fish_on_line: Node3D
 
 @onready var player: Player = $Player
 @onready var camera: Camera3D = $Camera3D
@@ -49,10 +67,13 @@ var _cast_end: Vector3
 
 
 func _ready() -> void:
+	# Después de las animaciones: la boya y el sedal siguen la punta en el mismo fotograma.
+	process_priority = 100
 	randomize()
 	_ensure_input_actions()
 	_setup_camera()
 	player.camera = camera
+	player.line_released.connect(_on_line_released)
 	_setup_line()
 	_update_hud()
 
@@ -71,6 +92,11 @@ func _setup_camera() -> void:
 func _process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	match state:
+		Fishing.CASTING:
+			if not _released:
+				_hang_bobber(delta)
+		Fishing.REELING:
+			_advance_reel(delta)
 		Fishing.WAITING:
 			_timer -= delta
 			if _timer <= 0.0:
@@ -78,8 +104,7 @@ func _process(delta: float) -> void:
 		Fishing.BITE:
 			_timer -= delta
 			if _timer <= 0.0:
-				_end_fishing("Se escapó… vuelve a intentarlo.")
-				player.play_idle()
+				_start_reel(false, false, "Se escapó… vuelve a intentarlo.")
 	_draw_line()
 	_update_hud()
 
@@ -96,12 +121,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif _near(sell_spot, sell_radius) and fish > 0:
 				_sell()
 		Fishing.WAITING:
-			_end_fishing("Demasiado pronto: el pez se asustó.")
-			player.play_idle()
+			_start_reel(false, true, "Demasiado pronto: el pez se asustó.")
 		Fishing.BITE:
 			fish += 1
-			_end_fishing("¡Atrapaste un pez!")
-			player.play_catch()
+			_start_reel(true, true, "¡Atrapaste un pez!")
+		# CASTING y REELING ignoran las pulsaciones repetidas.
 
 
 # --- Pesca -------------------------------------------------------------------
@@ -109,33 +133,59 @@ func _unhandled_input(event: InputEvent) -> void:
 func _cast() -> void:
 	_set_state(Fishing.CASTING)
 	player.can_move = false
-	player.show_rod(true)
 	var to_water := cast_target.global_position - player.global_position
 	to_water.y = 0.0
 	player.face(to_water.normalized())
-	player.play_cast()
-
+	_cast_end = cast_target.global_position + Vector3(randf_range(-0.6, 0.6), 0.0, randf_range(-0.6, 0.6))
 	_bobber = _make_bobber()
 	add_child(_bobber)
-	_cast_start = player.rod_tip_position()
-	_cast_end = cast_target.global_position + Vector3(randf_range(-0.6, 0.6), 0.0, randf_range(-0.6, 0.6))
-	_bobber.global_position = _cast_start
+	_released = false
+	_hang_velocity = Vector3.ZERO
+	_line_sag = 0.0
+	player.play_cast()
+	_bobber.global_position = player.rod_tip_position() + Vector3.DOWN * hang_length
+
+
+## Mientras prepara, la boya cuelga de la punta y se balancea con la caña.
+func _hang_bobber(delta: float) -> void:
+	if not is_instance_valid(_bobber):
+		return
+	var target := player.rod_tip_position() + Vector3.DOWN * hang_length
+	var p := _bobber.global_position
+	_hang_velocity += (target - p) * 90.0 * delta
+	_hang_velocity *= exp(-7.0 * delta)
+	p += _hang_velocity * delta
+	# El sedal no se estira: la boya queda a hang_length de la punta como mucho.
+	var tip := player.rod_tip_position()
+	if p.distance_to(tip) > hang_length:
+		p = tip + (p - tip).normalized() * hang_length
+	_bobber.global_position = p
+
+
+## El golpe pasa por delante: la boya sale de la punta hacia el agua.
+func _on_line_released() -> void:
+	if state != Fishing.CASTING or not is_instance_valid(_bobber) or _released:
+		return
+	_released = true
+	_line_sag = 0.08
+	var start := _bobber.global_position
+	var forward := _cast_end - player.global_position
+	forward.y = 0.0
+	var control := player.rod_tip_position() + forward.normalized() * 1.6 + Vector3.UP * 1.8
 	var tween := create_tween()
-	tween.tween_method(_move_bobber, 0.0, 1.0, 0.7)
+	tween.tween_method(func(t: float) -> void:
+		if is_instance_valid(_bobber):
+			var a := start.lerp(control, t)
+			var b := control.lerp(_cast_end, t)
+			_bobber.global_position = a.lerp(b, t), 0.0, 1.0, cast_flight_time)
 	tween.tween_callback(_on_cast_landed)
-
-
-func _move_bobber(t: float) -> void:
-	if is_instance_valid(_bobber):
-		var p := _cast_start.lerp(_cast_end, t)
-		p.y += sin(t * PI) * 2.0
-		_bobber.global_position = p
 
 
 func _on_cast_landed() -> void:
 	if state != Fishing.CASTING:
 		return
 	_splash(_cast_end, 0.6)
+	_line_sag = 0.35
 	_set_state(Fishing.WAITING)
 	_timer = randf_range(min_wait, max_wait)
 
@@ -143,6 +193,7 @@ func _on_cast_landed() -> void:
 func _start_bite() -> void:
 	_set_state(Fishing.BITE)
 	_play_bite_sound()
+	player.play_bite()
 	_timer = bite_window
 	if is_instance_valid(_bobber):
 		var tween := create_tween()
@@ -151,15 +202,73 @@ func _start_bite() -> void:
 		hud.flash_action()
 
 
-func _end_fishing(message: String) -> void:
-	_set_state(Fishing.IDLE)
-	_cooldown = retry_delay
-	player.can_move = true
-	player.show_rod(false)
+## Recogida continua: la boya vuelve por el agua hasta el muelle y sube a la
+## punta. Con pez, éste cuelga del anzuelo. `strike`: el jugador ha tirado.
+func _start_reel(caught: bool, strike: bool, message: String) -> void:
+	_set_state(Fishing.REELING)
+	hud.show_message(message)
+	_reel_caught = caught
+	_reel_done = 0.0
+	_line_sag = 0.12
+	player.play_reel(strike)
+	if not is_instance_valid(_bobber):
+		_finish_reel()
+		return
+	var start := _bobber.global_position
+	var shore := player.global_position + (start - player.global_position) * Vector3(1, 0, 1)
+	var near := player.global_position + (shore - player.global_position).normalized() * 1.3
+	near.y = 0.05
+	_reel_path = PackedVector3Array([start, Vector3(start.x, 0.05, start.z), near])
+	if caught:
+		_fish_on_line = Aparejo.hacer_pez()
+		_bobber.add_child(_fish_on_line)
+		_fish_on_line.position = Vector3(0, -0.28, 0)
+
+
+func _advance_reel(delta: float) -> void:
+	if not is_instance_valid(_bobber):
+		return
+	# El último tramo sube hasta colgar de la punta, que se mueve con la caña.
+	var path := _reel_path.duplicate()
+	path.append(player.rod_tip_position() + Vector3.DOWN * hang_length)
+	var speed := reel_speed if _reel_done < _path_length(path, path.size() - 2) else reel_speed * 0.6
+	_reel_done += speed * delta
+	var left := _reel_done
+	for i in path.size() - 1:
+		var seg := path[i].distance_to(path[i + 1])
+		if left <= seg:
+			_bobber.global_position = path[i].lerp(path[i + 1], left / maxf(seg, 0.001))
+			if is_instance_valid(_fish_on_line):
+				_fish_on_line.rotation.z = sin(_reel_done * 9.0) * 0.5
+			return
+		left -= seg
+	_bobber.global_position = path[path.size() - 1]
+	_finish_reel()
+
+
+func _path_length(path: PackedVector3Array, upto: int) -> float:
+	var total := 0.0
+	for i in upto:
+		total += path[i].distance_to(path[i + 1])
+	return total
+
+
+## La boya llega a la punta: guarda la caña y vuelve a dejar moverse.
+func _finish_reel() -> void:
+	if state != Fishing.REELING:
+		return
+	var caught := _reel_caught
 	if is_instance_valid(_bobber):
 		_bobber.queue_free()
 	_bobber = null
-	hud.show_message(message)
+	_fish_on_line = null
+	player.play_recover(caught)
+	await get_tree().create_timer(recover_time).timeout
+	if state != Fishing.REELING:
+		return
+	_set_state(Fishing.IDLE)
+	_cooldown = retry_delay
+	player.can_move = true
 
 
 # --- Venta -------------------------------------------------------------------
@@ -192,6 +301,8 @@ func _current_action() -> String:
 			return "Esperando a que piquen…"
 		Fishing.BITE:
 			return "[E] ¡Tira ahora!"
+		Fishing.REELING:
+			return "Recogiendo el sedal…"
 	if _near(fishing_spot, fishing_radius):
 		return "[E] Lanzar la boya"
 	if _near(sell_spot, sell_radius):
@@ -295,7 +406,7 @@ func _draw_line() -> void:
 	for i in 9:
 		var t := i / 8.0
 		var p := a.lerp(b, t)
-		p.y -= sin(t * PI) * 0.35  # un poco de comba
+		p.y -= sin(t * PI) * _line_sag * minf(a.distance_to(b) / 3.0, 1.0)  # comba
 		_line_mesh.surface_add_vertex(p)
 	_line_mesh.surface_end()
 

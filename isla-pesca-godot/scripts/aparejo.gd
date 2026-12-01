@@ -76,3 +76,30 @@ static func dibujar_sedal(line: MeshInstance3D, a: Vector3, b: Vector3, visible:
 		p.y -= sin(t * PI) * 0.35
 		mesh.surface_add_vertex(line.to_local(p))
 	mesh.surface_end()
+
+
+## Pez pequeño colgado del anzuelo (formas simples, cabeza arriba).
+static func hacer_pez() -> Node3D:
+	var root := Node3D.new()
+	root.name = "Pez"
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.55, 0.72, 0.82)
+	var cuerpo := MeshInstance3D.new()
+	var esfera := SphereMesh.new()
+	esfera.radius = 0.07
+	esfera.height = 0.14
+	esfera.radial_segments = 8
+	esfera.rings = 4
+	esfera.material = mat
+	cuerpo.mesh = esfera
+	cuerpo.scale = Vector3(0.55, 2.2, 1.0)
+	cuerpo.position.y = -0.15
+	root.add_child(cuerpo)
+	var cola := MeshInstance3D.new()
+	var prisma := PrismMesh.new()
+	prisma.size = Vector3(0.14, 0.1, 0.02)
+	prisma.material = mat
+	cola.mesh = prisma
+	cola.position.y = -0.33
+	root.add_child(cola)
+	return root
