@@ -34,14 +34,15 @@ static func hacer_boya() -> Node3D:
 	return root
 
 
-## Caña de madera (la misma malla que lleva el protagonista).
+## Caña (la llevan el protagonista y el pescador del puerto, en la mano).
 static func hacer_cana() -> MeshInstance3D:
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.4, 0.22, 0.16)
+	# Caña de bambú clara: se distingue del muelle rojizo y del agua desde la cámara alta.
+	mat.albedo_color = Color(0.93, 0.8, 0.5)
 	var mesh := CylinderMesh.new()
 	mesh.material = mat
-	mesh.top_radius = 0.012
-	mesh.bottom_radius = 0.025
+	mesh.top_radius = 0.016
+	mesh.bottom_radius = 0.032
 	mesh.height = 1.4
 	mesh.radial_segments = 5
 	mesh.rings = 1
@@ -83,7 +84,7 @@ static func hacer_pez() -> Node3D:
 	var root := Node3D.new()
 	root.name = "Pez"
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.72, 0.82)
+	mat.albedo_color = Color(0.98, 0.72, 0.3)  # dorado: se lee sobre el agua azul
 	var cuerpo := MeshInstance3D.new()
 	var esfera := SphereMesh.new()
 	esfera.radius = 0.07
