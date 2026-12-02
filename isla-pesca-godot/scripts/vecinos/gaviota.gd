@@ -24,6 +24,27 @@ extends Habitante
 ## El perro la espanta si se acerca a menos de esta distancia.
 @export var distancia_susto: float = 2.3
 
+@export_group("Graznidos")
+@export var volumen_graznido_db: float = -6.0
+## Distancia (m) a la que suena a volumen completo; luego se atenúa.
+@export var distancia_graznido: float = 5.0
+@export var distancia_max_graznido: float = 45.0
+## Probabilidad de graznar al despegar (al huir del perro grazna siempre).
+@export var prob_graznido_despegue: float = 0.6
+## Graznidos sueltos mientras está posada: uno cada tantos segundos (al azar).
+@export var graznido_posada_min: float = 25.0
+@export var graznido_posada_max: float = 60.0
+## Pausa mínima entre graznidos de cualquier gaviota, para que no se pisen.
+@export var pausa_entre_gaviotas: float = 6.0
+
+## Graznidos (CC0, del juego Loch Morag; ver audio/animales/CREDITOS.md).
+const GRAZNIDOS := [
+	preload("res://audio/animales/graznido_1.wav"), preload("res://audio/animales/graznido_2.wav"),
+	preload("res://audio/animales/graznido_3.wav"),
+]
+## Último graznido de cualquier gaviota (s, reloj del juego).
+static var _ultimo_graznido_global: float = -1e9
+
 var ap: AnimationPlayer
 var modelo: Node3D
 var piezas: Dictionary = {}
@@ -32,6 +53,10 @@ var en_vuelo: bool = false
 var anim_actual: StringName = &""
 var _patas_offset: float = 0.0
 var _indice_ruta: int = 0
+var voz: AudioStreamPlayer3D
+var _ultima_muestra: int = -1
+var _proximo_graznido: float = 0.0
+var _huye: bool = false
 
 
 static func clasificar(p: Vector3) -> String:
@@ -72,6 +97,13 @@ func _ready() -> void:
 	modelo.add_child(ap)
 	_crear_animaciones()
 	poner(&"posada", 0.0)
+	voz = AudioStreamPlayer3D.new()
+	voz.name = "Graznido"
+	voz.unit_size = distancia_graznido
+	voz.max_distance = distancia_max_graznido
+	voz.volume_db = volumen_graznido_db
+	(piezas["cabeza"] as Node3D).add_child(voz)
+	_proximo_graznido = azar(graznido_posada_min * 0.4, graznido_posada_max)
 	_rutina.call_deferred()
 
 
@@ -173,6 +205,12 @@ func poner(nombre: StringName, mezcla: float = 0.2) -> void:
 func _rutina() -> void:
 	if rutinas == null:
 		return
+	# Si empieza la picada mientras grazna, calla en el acto (el graznido más
+	# largo dura 1,2 s y la picada llega como pronto 2 s después de caer la boya).
+	if rutinas.main and rutinas.main.has_signal("fishing_changed"):
+		rutinas.main.fishing_changed.connect(func(estado: int) -> void:
+			if estado == int(rutinas.main.Fishing.BITE) and voz.playing:
+				voz.stop())
 	percha = rutinas.get_node_or_null("Perchas/" + percha_inicial) as Marker3D
 	if percha == null or not rutinas.reservar(percha, self):
 		for p in rutinas.perchas():
@@ -205,9 +243,14 @@ func _reposar(segundos: float) -> void:
 			siguiente = azar(1.2, 3.5)
 			var tw := create_tween()
 			tw.tween_property(cabeza, "rotation", Vector3(deg_to_rad(azar(-10, 15)), deg_to_rad(azar(-70, 70)), 0), 0.25).set_trans(Tween.TRANS_SINE)
+		_proximo_graznido -= get_physics_process_delta_time()
+		if _proximo_graznido <= 0.0:
+			_proximo_graznido = azar(graznido_posada_min, graznido_posada_max)
+			graznar(-3.0)
 		var perro: Node3D = rutinas.perro
 		if is_instance_valid(perro) and distancia_plana(perro.global_position, global_position) < distancia_susto and rutinas.puede_huir():
 			rutinas.marcar_huida()
+			_huye = true
 			break
 	var tw2 := create_tween()
 	tw2.tween_property(cabeza, "rotation", Vector3.ZERO, 0.2)
@@ -247,6 +290,10 @@ func _volar(destino: Marker3D) -> void:
 	poner(&"agacharse", 0.15)
 	await esperar(0.35)
 	rutinas.liberar(origen, self)
+	# Al huir del perro grazna siempre; al despegar sin prisa, a veces.
+	if _huye or randf() < prob_graznido_despegue:
+		graznar(0.0, _huye)
+	_huye = false
 	en_vuelo = true
 	rutinas.gaviotas_en_vuelo.append(self)
 	poner(&"aleteo_rapido", 0.05)
@@ -310,3 +357,34 @@ func _volar(destino: Marker3D) -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, giro), 0.5)
 	await esperar(0.55)
+
+
+# --- Graznidos ----------------------------------------------------------------
+
+## Grazna con una muestra al azar (sin repetir la anterior) si la otra
+## gaviota no acaba de graznar y el jugador no espera la picada.
+## `alarma`: huyendo del perro, se salta la pausa entre gaviotas.
+func graznar(ganancia_db: float = 0.0, alarma: bool = false) -> void:
+	if voz == null or not _puede_sonar():
+		return
+	# Reloj del juego (fotogramas de física), común a todas las gaviotas.
+	var ahora := float(Engine.get_physics_frames()) / Engine.physics_ticks_per_second
+	if not alarma and ahora - _ultimo_graznido_global < pausa_entre_gaviotas:
+		return
+	_ultimo_graznido_global = ahora
+	var i := randi() % GRAZNIDOS.size()
+	if i == _ultima_muestra:
+		i = (i + 1) % GRAZNIDOS.size()
+	_ultima_muestra = i
+	voz.stream = GRAZNIDOS[i]
+	voz.volume_db = volumen_graznido_db + ganancia_db
+	voz.pitch_scale = azar(0.92, 1.08)
+	voz.play()
+
+
+## Calla mientras el jugador espera la picada o la tiene encima.
+func _puede_sonar() -> bool:
+	var m: Node = rutinas.main if rutinas else null
+	if m == null or not "state" in m:
+		return true
+	return not int(m.state) in [int(m.Fishing.WAITING), int(m.Fishing.BITE)]

@@ -13,9 +13,22 @@ extends Habitante
 @export var velocidad: float = 0.9
 @export var velocidad_carrera: float = 2.8
 @export var velocidad_giro: float = 5.0
-## Pausa mínima entre ladridos (s). No ladra mientras el jugador pesca.
+## Pausa mínima entre ladridos (s). Calla mientras el jugador espera la
+## picada o la tiene encima, para que el aviso se oiga solo.
 @export var pausa_ladrido: float = 0.55
-@export var volumen_ladrido_db: float = 0.0
+@export var volumen_ladrido_db: float = -3.0
+## Distancia (m) a la que el ladrido suena a volumen completo; luego se atenúa.
+@export var distancia_ladrido: float = 6.0
+@export var distancia_max_ladrido: float = 40.0
+## Probabilidad de un ladrido alegre al dejar la pelota a los pies del niño.
+@export var prob_ladrido_entrega: float = 0.5
+
+## Tres llamadas cortas de una misma cría de chihuahua.
+const LADRIDOS := [
+	preload("res://audio/animales/cachorro_1.wav"),
+	preload("res://audio/animales/cachorro_2.wav"),
+	preload("res://audio/animales/cachorro_3.wav"),
+]
 ## Dónde se coloca respecto al niño para invitarlo a jugar.
 @export var lado_invitacion: Vector3 = Vector3(1.0, 0.0, -1.0)
 
@@ -27,6 +40,7 @@ var voz: AudioStreamPlayer3D
 var anim_actual: StringName = &""
 var con_pelota: bool = false
 var _ultimo_ladrido: float = -1e9
+var _ultima_muestra: int = -1
 var _zancada := {&"caminar": 0.57, &"correr": 1.3, &"correr_boca": 1.3}
 
 
@@ -250,41 +264,45 @@ func actuar(nombre: StringName, mezcla: float = 0.2) -> void:
 func _crear_voz() -> void:
 	voz = AudioStreamPlayer3D.new()
 	voz.name = "Ladrido"
-	voz.unit_size = 5.0
-	voz.max_distance = 45.0
+	voz.unit_size = distancia_ladrido
+	voz.max_distance = distancia_max_ladrido
 	voz.volume_db = volumen_ladrido_db
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = 22050
-	var n := int(0.17 * 22050)
-	var data := PackedByteArray()
-	data.resize(n * 2)
-	var fase := 0.0
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i in n:
-		var t := i / 22050.0
-		var f := lerpf(560.0, 300.0, t / 0.17)
-		fase += TAU * f / 22050.0
-		var tono := sin(fase) + 0.5 * sin(fase * 2.0) + 0.3 * sin(fase * 3.0)
-		var ruido := rng.randf_range(-1.0, 1.0) * 0.35
-		var env := minf(t / 0.012, 1.0) * exp(-t * 16.0)
-		var v := int(clampf((tono * 0.45 + ruido) * env, -1.0, 1.0) * 30000.0)
-		data.encode_s16(i * 2, v)
-	wav.data = data
-	voz.stream = wav
+	voz.max_polyphony = 2  # la cola de un ladrido no se corta con el siguiente
 	(piezas["cabeza"] as Node3D).add_child(voz)
+	_escuchar_pesca.call_deferred()
 
 
-## Ladra una vez si ha pasado la pausa mínima y nadie está pescando.
+## Si empieza la picada mientras ladra, calla en el acto.
+func _escuchar_pesca() -> void:
+	if rutinas and rutinas.main and rutinas.main.has_signal("fishing_changed"):
+		rutinas.main.fishing_changed.connect(func(estado: int) -> void:
+			if estado == int(rutinas.main.Fishing.BITE) and voz.playing:
+				voz.stop())
+
+
+## Calla mientras el jugador espera la picada o la tiene encima.
+func _puede_sonar() -> bool:
+	var m: Node = rutinas.main if rutinas else null
+	if m == null or not "state" in m:
+		return true
+	return not int(m.state) in [int(m.Fishing.WAITING), int(m.Fishing.BITE)]
+
+
+## Ladra una vez (golpe de mandíbula y una muestra al azar, sin repetir la
+## anterior) si ha pasado la pausa mínima. Sin sonido durante la picada.
 func ladrar() -> void:
 	if tiempo - _ultimo_ladrido < pausa_ladrido:
 		await esperar(pausa_ladrido - (tiempo - _ultimo_ladrido))
 	_ultimo_ladrido = tiempo
 	poner(&"ladrar", 0.08)
 	ap.seek(0.0, true)
-	if not rutinas.pesca_en_curso():
-		voz.pitch_scale = azar(0.95, 1.08)
+	if _puede_sonar():
+		var i := randi() % LADRIDOS.size()
+		if i == _ultima_muestra:
+			i = (i + 1) % LADRIDOS.size()
+		_ultima_muestra = i
+		voz.stream = LADRIDOS[i]
+		voz.pitch_scale = 1.0
 		voz.play()
 	await esperar(0.4)
 
@@ -422,6 +440,8 @@ func jugar() -> void:
 		await ir_hocico_a(rutinas.punto_entrega, true)
 		await _soltar(pelota, rutinas.punto_entrega)
 		rutinas.devuelta = true
+		if randf() < prob_ladrido_entrega:
+			await ladrar()
 		poner(&"menear", 0.2)
 		await esperar_hasta(func() -> bool: return not rutinas.devuelta or not rutinas.nino_listo, 12.0)
 	await recorrer(rutinas.puntos("Perro", ["Paso3", "Paso2", "Paso1"]))

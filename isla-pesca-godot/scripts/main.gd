@@ -66,6 +66,9 @@ var _fish_on_line: Node3D
 @onready var hud: Hud = $HUD
 
 
+var sonido_venta := AudioStreamPlayer.new()
+
+
 func _ready() -> void:
 	# Después de las animaciones: la boya y el sedal siguen la punta en el mismo fotograma.
 	process_priority = 100
@@ -75,6 +78,18 @@ func _ready() -> void:
 	player.camera = camera
 	player.line_released.connect(_on_line_released)
 	_setup_line()
+	# Banda sonora (rota los temas de audio/musica y baja durante la picada).
+	var musica := Musica.new()
+	musica.name = "Musica"
+	add_child(musica)
+	var orilla := AudioStreamPlayer.new()
+	orilla.stream = preload("res://audio/puerto/orilla.ogg")
+	orilla.volume_db = -23.0
+	add_child(orilla)
+	orilla.play()
+	sonido_venta.stream = preload("res://audio/puerto/monedas.wav")
+	sonido_venta.volume_db = -10.0
+	add_child(sonido_venta)
 	_update_hud()
 
 
@@ -280,6 +295,7 @@ func _sell() -> void:
 	hud.show_message("Vendiste %d %s por %d monedas." % [fish, "pez" if fish == 1 else "peces", earned])
 	fish = 0
 	sold.emit(sold_count)
+	sonido_venta.play()
 	if coins >= goal_coins and not day_complete:
 		day_complete = true
 		hud.show_day_complete()
